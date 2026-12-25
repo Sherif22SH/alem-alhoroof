@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>عالم الحروف — المنهج الكامل (٢٨ حرفاً)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='48'%3E%F0%9F%8C%9F%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
@@ -106,14 +107,14 @@
     .vowel-long-bar { background: var(--accent); height: 7px; width: 76px; border-radius: 9999px; }
     .vowel-sukun-dot { background: var(--warning); height: 10px; width: 10px; border-radius: 9999px; }
     .tab-active {
-      background: var(--primary);
-      color: var(--primary-foreground);
-      border-color: var(--primary);
+      background: var(--primary) !important;
+      color: var(--primary-foreground) !important;
+      border-color: var(--primary) !important;
     }
     .letter-active {
-      background: var(--primary);
-      color: var(--primary-foreground);
-      border-color: var(--primary);
+      background: var(--primary) !important;
+      color: var(--primary-foreground) !important;
+      border-color: var(--primary) !important;
       transform: translateY(-2px);
     }
     .soft-success { border-color: var(--success) !important; color: var(--success) !important; }
@@ -1592,13 +1593,15 @@
 
       const distractPool = LOOK_ALIKES[L.char] || LETTERS.map((x) => x.char).filter((c) => c !== L.char);
       const targetForms = [L.char, ...L.short.map((s) => s[0]), L.sukun[0]];
+      const markForms = ['', '\u064E', '\u064F', '\u0650', '\u0652'];
       const items = [];
       for (let i = 0; i < 6; i++) {
         items.push({ text: state.showHarakaat ? targetForms[i % targetForms.length] : L.char, isTarget: true });
       }
       for (let i = 0; i < 6; i++) {
         const d = distractPool[i % distractPool.length];
-        items.push({ text: d, isTarget: false });
+        const mark = state.showHarakaat ? markForms[i % markForms.length] : '';
+        items.push({ text: d + mark, isTarget: false });
       }
       const deck = shuffle(items);
       huntRemainingCount = 6;
@@ -1607,9 +1610,7 @@
       deck.forEach((entry) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.innerHTML = entry.isTarget && state.showHarakaat
-          ? renderColoredWord(entry.text, L.match)
-          : esc(entry.text);
+        btn.innerHTML = state.showHarakaat ? renderColoredWord(entry.text, []) : esc(entry.text);
         btn.className = 'h-16 sm:h-20 rounded-2xl border-2 border-[var(--card-border)] bg-[var(--background)] text-3xl sm:text-4xl font-extrabold flex items-center justify-center hover:border-[var(--primary)] active:scale-95 transition cursor-pointer';
         btn.addEventListener('click', () => {
           if (btn.disabled) return;
