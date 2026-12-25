@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عالم الحروف — المنهج الكامل (٢٨ حرفاً)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f8fafc;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #0f172a;
+      --accent: #7c3aed;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #e11d48;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f172a;
+        --content: #0f172a;
+        --card: #1e293b;
+        --card-border: #334155;
+        --border: #475569;
+        --foreground: #f8fafc;
+        --muted-foreground: #94a3b8;
+        --primary: #60a5fa;
+        --primary-foreground: #0f172a;
+        --secondary: #334155;
+        --secondary-foreground: #f8fafc;
+        --accent: #a78bfa;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #fb7185;
+      }
+    }
+    body {
+      font-family: 'Cairo', 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.94); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .pop-in { animation: popIn 0.22s ease-out; }
+    .shake { animation: shake 0.3s ease-in-out; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Dynamic palettes mapped strictly to host semantic tokens (light & dark safe) */
+    #app[data-palette="coral-blue"] {
+      --hl-letter: var(--error);
+      --hl-haraka: var(--primary);
+    }
+    #app[data-palette="blue-amber"] {
+      --hl-letter: var(--primary);
+      --hl-haraka: var(--warning);
+    }
+    #app[data-palette="coral-green"] {
+      --hl-letter: var(--error);
+      --hl-haraka: var(--success);
+    }
+
+    /* Two-layer Arabic coloring so combining diacritics NEVER detach from base glyphs */
+    .ar-layered {
+      position: relative;
+      display: inline-block;
+      line-height: 1.9;
+      white-space: nowrap;
+      font-feature-settings: "liga" 1, "calt" 1, "kern" 1;
+    }
+    .ar-layer-base {
+      display: inline-block;
+      line-height: 1.9;
+      white-space: nowrap;
+      color: var(--hl-haraka);
+    }
+    .ar-layer-top {
+      position: absolute;
+      inset: 0;
+      display: inline-block;
+      line-height: 1.9;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      color: var(--foreground);
+    }
+    .hl-t { color: var(--hl-letter); }
+    .hl-h { color: var(--hl-haraka); }
+    .vowel-short-bar { background: var(--primary); height: 7px; width: 26px; border-radius: 9999px; }
+    .vowel-long-bar { background: var(--accent); height: 7px; width: 76px; border-radius: 9999px; }
+    .vowel-sukun-dot { background: var(--warning); height: 10px; width: 10px; border-radius: 9999px; }
+    .tab-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .letter-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .soft-success { border-color: var(--success) !important; color: var(--success) !important; }
+    .soft-error { border-color: var(--error) !important; color: var(--error) !important; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="app" data-palette="coral-blue" class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Header -->
+    <header class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-2xl select-none" aria-hidden="true">🌟</span>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-[var(--foreground)]">عالم الحروف</h1>
+          <span class="text-xs px-2.5 py-0.5 rounded-full border border-[var(--card-border)] bg-[var(--background)] text-[var(--muted-foreground)] font-bold">
+            ٢٨ حرفاً كاملةً
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          الحركات القصيرة • المدود الطويلة • السكون • مواضع الحرف الأربعة • تلوين الحرف والتشكيل
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+        <div class="px-3 py-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] flex items-center gap-1.5 font-bold tabular-nums">
+          <span>⭐</span>
+          <span id="totalStars">٠</span>
+          <span class="text-[var(--muted-foreground)] font-normal text-xs">نجمة</span>
+        </div>
+        <div class="px-3 py-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] flex items-center gap-1.5 font-bold tabular-nums">
+          <span>🔥</span>
+          <span id="streakCount">٠</span>
+        </div>
+        <button id="soundToggle" type="button"
+          class="px-3 py-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-80 transition cursor-pointer font-bold">
+          🔊 الصوت
+        </button>
+      </div>
+    </header>
+
+    <!-- Nav Tabs -->
+    <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="أقسام التطبيق">
+      <button type="button" data-tab="explore"
+        class="tab-btn tab-active whitespace-nowrap shrink-0 px-4 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--card)] text-sm font-bold transition cursor-pointer">
+        📖 ١. استكشف الحروف (٢٨)
+      </button>
+      <button type="button" data-tab="vowelQuiz"
+        class="tab-btn whitespace-nowrap shrink-0 px-4 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--card)] text-[var(--foreground)] text-sm font-bold hover:border-[var(--primary)] transition cursor-pointer">
+        🎵 ٢. قصيرة أم طويلة أم سكون؟
+      </button>
+      <button type="button" data-tab="games"
+        class="tab-btn whitespace-nowrap shrink-0 px-4 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--card)] text-[var(--foreground)] text-sm font-bold hover:border-[var(--primary)] transition cursor-pointer">
+        🎮 ٣. مكتبة الألعاب
+      </button>
+      <button type="button" data-tab="teacher"
+        class="tab-btn whitespace-nowrap shrink-0 px-4 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--card)] text-[var(--foreground)] text-sm font-bold hover:border-[var(--primary)] transition cursor-pointer">
+        👩‍🏫 ٤. لوحة المعلم والألوان
+      </button>
+    </nav>
+
+    <!-- TAB 1: FULL 28-LETTER EXPLORER -->
+    <section id="tab-explore" class="space-y-4">
+      <!-- 28-letter grid -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-sm font-bold text-[var(--foreground)]">اختر حرفاً من الحروف الهجائية (٢٨ حرفاً):</div>
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="inline-flex items-center gap-1.5 font-bold hl-t">● الحرف المستهدف</span>
+            <span class="inline-flex items-center gap-1.5 font-bold hl-h">● التشكيل والحركات</span>
+            <span id="exploredCounter" class="text-[var(--muted-foreground)] tabular-nums">١ / ٢٨</span>
+          </div>
+        </div>
+        <div id="letterBar" class="grid grid-cols-7 sm:grid-cols-[repeat(14,minmax(0,1fr))] gap-1.5"></div>
+      </div>
+
+      <!-- Active Letter Hero -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div id="heroLetter"
+            class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border-2 border-[var(--hl-letter)] bg-[var(--background)] hl-t flex items-center justify-center text-5xl sm:text-6xl font-extrabold select-none">
+            أ
+          </div>
+          <div class="space-y-1 text-center sm:text-right">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <span class="text-xs text-[var(--muted-foreground)]">حرف الدرس</span>
+              <span id="heroBadge" class="hidden text-xs font-bold px-2 py-0.5 rounded-full border border-[var(--card-border)] bg-[var(--background)] text-[var(--warning)]">
+                حرف رافس (لا يتصل بما بعده)
+              </span>
+            </div>
+            <div id="heroName" class="text-2xl font-extrabold text-[var(--foreground)]">حَرْفُ الأَلِفِ</div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              اضغط على أي بطاقة للاستماع • <span class="hl-t font-bold">الحرف</span> بلون و<span class="hl-h font-bold">التشكيل</span> بلون آخر
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 shrink-0">
+          <button id="prevLetterBtn" type="button"
+            class="px-3 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-xs font-bold hover:border-[var(--primary)] transition cursor-pointer">
+            → السابق
+          </button>
+          <button id="speakLetterBtn" type="button"
+            class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90 active:scale-95 transition cursor-pointer">
+            🗣️ اسم الحرف
+          </button>
+          <button id="nextLetterBtn" type="button"
+            class="px-3 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-xs font-bold hover:border-[var(--primary)] transition cursor-pointer">
+            التالي ←
+          </button>
+        </div>
+      </div>
+
+      <!-- A: Short Vowels -->
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-2">
+            <span class="vowel-short-bar inline-block"></span>
+            <h2 class="text-base font-extrabold text-[var(--foreground)]">أولاً: الأصوات القصيرة (الحركات)</h2>
+          </div>
+          <span class="text-xs text-[var(--muted-foreground)]">فتحة • ضمة • كسرة</span>
+        </div>
+        <div id="shortCards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- B: Long Vowels -->
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-2">
+            <span class="vowel-long-bar inline-block"></span>
+            <h2 class="text-base font-extrabold text-[var(--foreground)]">ثانياً: الأصوات الطويلة (المدود)</h2>
+          </div>
+          <span class="text-xs text-[var(--muted-foreground)]">مدّ بالألف • مدّ بالواو • مدّ بالياء</span>
+        </div>
+        <div id="longCards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- C: Sukun -->
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-2">
+            <span class="vowel-sukun-dot inline-block"></span>
+            <h2 class="text-base font-extrabold text-[var(--foreground)]">ثالثاً: السُّكُون</h2>
+          </div>
+          <span class="text-xs text-[var(--muted-foreground)]">نقف على الحرف برفق دون حركة</span>
+        </div>
+        <div id="sukunCard"></div>
+      </div>
+
+      <!-- D: 4 Positions -->
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <h2 class="text-base font-extrabold text-[var(--foreground)]">رابعاً: مواضع الحرف في الكلمة</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">أول الكلمة • وسط الكلمة • آخر الكلمة متصل • آخر الكلمة منفصل</span>
+        </div>
+        <div id="positionCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 3-WAY VOWEL QUIZ (SHORT / LONG / SUKUN) -->
+    <section id="tab-vowelQuiz" class="hidden space-y-4">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+          <div class="space-y-0.5">
+            <h2 class="text-base sm:text-lg font-extrabold">لعبة: حركة قصيرة أم مدّ طويل أم سكون؟</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">اختبر التمييز بين جميع الأصوات مع تلوين الحرف والتشكيل</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="vqScopeBtn" type="button"
+              class="px-3 py-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-xs font-bold hover:border-[var(--primary)] transition cursor-pointer">
+              🌐 كل الحروف (٢٨)
+            </button>
+            <button id="vqListenBtn" type="button"
+              class="px-3 py-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-xs font-bold hover:border-[var(--primary)] transition cursor-pointer">
+              👁️ إظهار + صوت
+            </button>
+            <span id="vqProgress" class="px-3 py-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-xs font-bold tabular-nums">
+              سؤال ١ / ١٠
+            </span>
+          </div>
+        </div>
+
+        <div id="vqActiveView" class="space-y-5">
+          <div class="rounded-2xl border-2 border-dashed border-[var(--card-border)] bg-[var(--background)] py-6 px-4 text-center space-y-3">
+            <div id="vqPrompt" class="min-h-[4.5rem] flex items-center justify-center text-5xl sm:text-6xl font-extrabold"></div>
+            <div id="vqHint" class="text-xs text-[var(--muted-foreground)]">استمع ثم اختر نوع الصوت الصحيح</div>
+            <button id="vqSpeakBtn" type="button"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[var(--card-border)] bg-[var(--card)] text-sm font-bold hover:border-[var(--primary)] active:scale-95 transition cursor-pointer">
+              🔊 استمع للصوت
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" data-vq-choice="short"
+              class="vq-choice p-4 rounded-2xl border-2 border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] active:scale-[0.98] transition cursor-pointer flex flex-col items-center gap-2">
+              <div class="vowel-short-bar"></div>
+              <div class="text-base font-extrabold">حَرَكَة قَصِيرَة</div>
+              <div class="text-xs text-[var(--muted-foreground)]">فتحة • ضمة • كسرة</div>
+            </button>
+            <button type="button" data-vq-choice="long"
+              class="vq-choice p-4 rounded-2xl border-2 border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--accent)] active:scale-[0.98] transition cursor-pointer flex flex-col items-center gap-2">
+              <div class="vowel-long-bar"></div>
+              <div class="text-base font-extrabold">حَرَكَة طَوِيلَة (مَدّ)</div>
+              <div class="text-xs text-[var(--muted-foreground)]">ألف • واو • ياء المد</div>
+            </button>
+            <button type="button" data-vq-choice="sukun"
+              class="vq-choice p-4 rounded-2xl border-2 border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--warning)] active:scale-[0.98] transition cursor-pointer flex flex-col items-center gap-2">
+              <div class="vowel-sukun-dot"></div>
+              <div class="text-base font-extrabold">سُكُون</div>
+              <div class="text-xs text-[var(--muted-foreground)]">وقوف على الحرف</div>
+            </button>
+          </div>
+
+          <div id="vqFeedbackBox" class="hidden rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span id="vqFbEmoji" class="text-3xl select-none"></span>
+              <div class="space-y-0.5">
+                <div id="vqFbTitle" class="text-sm font-extrabold"></div>
+                <div id="vqFbWord" class="text-lg font-extrabold"></div>
+              </div>
+            </div>
+            <button id="vqNextBtn" type="button"
+              class="px-5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90 transition cursor-pointer shrink-0">
+              التالي ←
+            </button>
+          </div>
+        </div>
+
+        <div id="vqFinishView" class="hidden py-6 text-center space-y-3">
+          <div class="text-5xl">🏆</div>
+          <h3 class="text-xl font-extrabold">ممتاز يا بطل!</h3>
+          <p id="vqFinalText" class="text-sm text-[var(--muted-foreground)]"></p>
+          <button id="vqRestartBtn" type="button"
+            class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90 transition cursor-pointer">
+            جولة جديدة ↻
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: INTERACTIVE GAMES LIBRARY -->
+    <section id="tab-games" class="hidden space-y-4">
+      <!-- Active lesson letter bar for games -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="gamesActiveChar" class="w-11 h-11 rounded-xl border-2 border-[var(--hl-letter)] bg-[var(--background)] hl-t text-2xl font-extrabold flex items-center justify-center">أ</div>
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)]">ألعاب الحرف الحالي (تتجدد تلقائياً لكل حرف)</div>
+            <div id="gamesActiveName" class="text-sm font-extrabold">حَرْفُ الأَلِفِ</div>
+          </div>
+        </div>
+        <select id="gamesLetterSelect" aria-label="اختر حرف الألعاب"
+          class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-[var(--foreground)] text-sm font-bold px-3 py-1.5 cursor-pointer">
+        </select>
+      </div>
+
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button type="button" data-subgame="pos" class="subgame-btn tab-active whitespace-nowrap shrink-0 px-4 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--card)] text-xs sm:text-sm font-bold cursor-pointer transition">
+          📍 أين موضع الحرف؟
+        </button>
+        <button type="button" data-subgame="hunt" class="subgame-btn whitespace-nowrap shrink-0 px-4 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--card)] text-[var(--foreground)] text-xs sm:text-sm font-bold hover:border-[var(--primary)] cursor-pointer transition">
+          🎈 صيد الحرف
+        </button>
+        <button type="button" data-subgame="memory" class="subgame-btn whitespace-nowrap shrink-0 px-4 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--card)] text-[var(--foreground)] text-xs sm:text-sm font-bold hover:border-[var(--primary)] cursor-pointer transition">
+          🃏 ذاكرة الحرف
+        </button>
+        <button type="button" data-subgame="pick" class="subgame-btn whitespace-nowrap shrink-0 px-4 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--card)] text-[var(--foreground)] text-xs sm:text-sm font-bold hover:border-[var(--primary)] cursor-pointer transition">
+          🖼️ اختر الكلمة
+        </button>
+        <button type="button" data-subgame="builder" class="subgame-btn whitespace-nowrap shrink-0 px-4 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--card)] text-[var(--foreground)] text-xs sm:text-sm font-bold hover:border-[var(--primary)] cursor-pointer transition">
+          🧩 ركّب الكلمة
+        </button>
+      </div>
+
+      <!-- Position Quiz -->
+      <div id="posGameCard" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold">لعبة: أين يوجد الحرف؟</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">حدد موقع الحرف الملوّن في الكلمة (أول / وسط / آخر متصل / آخر منفصل)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="pqScopeBtn" type="button"
+              class="px-3 py-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-xs font-bold hover:border-[var(--primary)] transition cursor-pointer">
+              🌐 كل الحروف
+            </button>
+            <span id="pqProgress" class="px-3 py-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-xs font-bold tabular-nums">
+              سؤال ١ / ١٠
+            </span>
+          </div>
+        </div>
+
+        <div id="pqActiveView" class="space-y-4">
+          <div class="rounded-2xl border border-[var(--card-border)] bg-[var(--background)] p-5 text-center space-y-2">
+            <div class="text-xs text-[var(--muted-foreground)]">
+              أين يقع حرف <span id="pqTargetBadge" class="inline-block font-extrabold text-base hl-t px-1"></span> في هذه الكلمة؟
+            </div>
+            <div class="flex items-center justify-center gap-4">
+              <span id="pqEmoji" class="text-5xl select-none"></span>
+              <span id="pqWord" class="text-4xl sm:text-5xl font-extrabold"></span>
+            </div>
+            <button id="pqSpeakBtn" type="button"
+              class="mt-1 px-4 py-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--card)] text-xs font-bold hover:border-[var(--primary)] cursor-pointer">
+              🔊 استمع للكلمة
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button type="button" data-pq="start" class="pq-choice p-3.5 rounded-2xl border-2 border-[var(--card-border)] bg-[var(--background)] text-sm font-extrabold hover:border-[var(--primary)] transition cursor-pointer">
+              أول الكلمة
+            </button>
+            <button type="button" data-pq="middle" class="pq-choice p-3.5 rounded-2xl border-2 border-[var(--card-border)] bg-[var(--background)] text-sm font-extrabold hover:border-[var(--primary)] transition cursor-pointer">
+              وسط الكلمة
+            </button>
+            <button type="button" data-pq="end_conn" class="pq-choice p-3.5 rounded-2xl border-2 border-[var(--card-border)] bg-[var(--background)] text-sm font-extrabold hover:border-[var(--primary)] transition cursor-pointer">
+              آخر الكلمة (متصل)
+            </button>
+            <button type="button" data-pq="end_iso" class="pq-choice p-3.5 rounded-2xl border-2 border-[var(--card-border)] bg-[var(--background)] text-sm font-extrabold hover:border-[var(--primary)] transition cursor-pointer">
+              آخر الكلمة (منفصل)
+            </button>
+          </div>
+
+          <div id="pqFeedbackBox" class="hidden rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div id="pqFeedbackText" class="text-sm font-extrabold"></div>
+            <button id="pqNextBtn" type="button"
+              class="px-5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90 cursor-pointer">
+              التالي ←
+            </button>
+          </div>
+        </div>
+
+        <div id="pqFinishView" class="hidden py-6 text-center space-y-3">
+          <div class="text-5xl">🎉</div>
+          <h3 class="text-xl font-extrabold">أبدعت في تمييز مواضع الحروف!</h3>
+          <p id="pqFinalText" class="text-sm text-[var(--muted-foreground)]"></p>
+          <button id="pqRestartBtn" type="button"
+            class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer">
+            العب مرة أخرى ↻
+          </button>
+        </div>
+      </div>
+
+      <!-- Word Builder -->
+      <div id="builderGameCard" class="hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold">لعبة: ركّب الكلمة</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">رتّب الحروف لتكوين كلمة الصورة</p>
+          </div>
+          <span id="builderProgress" class="px-3 py-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-xs font-bold tabular-nums">
+            كلمة ١ / ٨
+          </span>
+        </div>
+
+        <div id="builderActiveView" class="space-y-4">
+          <div class="rounded-2xl border border-[var(--card-border)] bg-[var(--background)] p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div id="builderEmoji" class="text-5xl select-none">🚪</div>
+              <div>
+                <div class="text-xs text-[var(--muted-foreground)]">ما هذه الكلمة؟</div>
+                <div id="builderTag" class="inline-block mt-1 text-xs font-bold px-2.5 py-0.5 rounded-full border border-[var(--card-border)] bg-[var(--card)] text-[var(--accent)]"></div>
+                <div id="builderResultWord" class="hidden text-3xl font-extrabold pt-1"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="builderSpeakBtn" type="button" class="px-3.5 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--card)] text-xs font-bold cursor-pointer">🗣️ استمع</button>
+              <button id="builderHintBtn" type="button" class="px-3.5 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--card)] text-xs font-bold cursor-pointer">💡 تلميح</button>
+            </div>
+          </div>
+
+          <div id="builderSlots" class="flex flex-wrap items-center justify-center gap-2.5 min-h-[4.2rem]"></div>
+          <div id="builderTiles" class="flex flex-wrap items-center justify-center gap-2.5"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <div id="builderFeedback" class="text-sm font-bold text-[var(--muted-foreground)]">اضغط على أول حرف في الكلمة</div>
+            <div class="flex items-center gap-2">
+              <button id="builderClearBtn" type="button" class="px-3.5 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-xs font-bold cursor-pointer">مسح</button>
+              <button id="builderNextBtn" type="button" class="hidden px-5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer">التالي ←</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="builderFinishView" class="hidden py-6 text-center space-y-3">
+          <div class="text-5xl">🌟</div>
+          <h3 class="text-xl font-extrabold">ركّبت كل الكلمات بنجاح!</h3>
+          <button id="builderRestartBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer">إعادة اللعبة ↻</button>
+        </div>
+      </div>
+
+      <!-- Letter Hunt Game (Balloon / Bubble Pop) -->
+      <div id="huntGameCard" class="hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold">لعبة: صيد الحرف 🎈</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">اضغط على جميع البطاقات التي تحتوي على الحرف المطلوب</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="huntRemaining" class="px-3 py-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-xs font-bold tabular-nums">المتبقي: ٥</span>
+            <button id="huntRestartBtn" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-xs font-bold hover:border-[var(--primary)] cursor-pointer">↻ جولة جديدة</button>
+          </div>
+        </div>
+        <div id="huntTargetBanner" class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-4 py-3 text-center text-sm sm:text-base font-extrabold"></div>
+        <div id="huntGrid" class="grid grid-cols-4 sm:grid-cols-4 gap-3 max-w-lg mx-auto"></div>
+        <div id="huntFeedback" class="text-center text-sm font-extrabold text-[var(--muted-foreground)] min-h-[1.5rem]"></div>
+      </div>
+
+      <!-- Memory Match Game -->
+      <div id="memoryGameCard" class="hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold">لعبة: ذاكرة الحرف 🃏</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">طابق كل صوت (حركة أو مدّ) بالصورة والكلمة المناسبة له</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="memPairs" class="px-3 py-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-xs font-bold tabular-nums">الأزواج: ٠ / ٦</span>
+            <button id="memRestartBtn" type="button" class="px-3 py-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-xs font-bold hover:border-[var(--primary)] cursor-pointer">↻ إعادة</button>
+          </div>
+        </div>
+        <div id="memGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 sm:gap-3"></div>
+        <div id="memFeedback" class="text-center text-sm font-extrabold text-[var(--muted-foreground)] min-h-[1.5rem]"></div>
+      </div>
+
+      <!-- Picture-Word Pick Game -->
+      <div id="pickGameCard" class="hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold">لعبة: اختر الكلمة الصحيحة 🖼️</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">انظر للصورة واستمع للصوت ثم اختر الكلمة المطابقة</p>
+          </div>
+          <span id="pickProgress" class="px-3 py-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-xs font-bold tabular-nums">سؤال ١ / ٧</span>
+        </div>
+        <div id="pickActiveView" class="space-y-4">
+          <div class="rounded-2xl border border-[var(--card-border)] bg-[var(--background)] p-5 text-center space-y-2">
+            <div id="pickEmoji" class="text-6xl select-none"></div>
+            <button id="pickSpeakBtn" type="button" class="px-4 py-1.5 rounded-xl border border-[var(--card-border)] bg-[var(--card)] text-xs font-bold hover:border-[var(--primary)] cursor-pointer">
+              🔊 استمع للكلمة
+            </button>
+          </div>
+          <div id="pickOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+          <div id="pickFeedbackBox" class="hidden rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div id="pickFeedbackText" class="text-sm font-extrabold"></div>
+            <button id="pickNextBtn" type="button" class="px-5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer">التالي ←</button>
+          </div>
+        </div>
+        <div id="pickFinishView" class="hidden py-6 text-center space-y-3">
+          <div class="text-5xl">🏅</div>
+          <h3 class="text-xl font-extrabold">أحسنت في قراءة كلمات الحرف!</h3>
+          <p id="pickFinalText" class="text-sm text-[var(--muted-foreground)]"></p>
+          <button id="pickRestartBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer">جولة جديدة ↻</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TEACHER PANEL -->
+    <section id="tab-teacher" class="hidden space-y-4">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">الحروف المستكشفة</div>
+          <div id="statLetters" class="text-2xl font-extrabold tabular-nums mt-1">١ / ٢٨</div>
+        </div>
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">الأصوات والمدود والسكون</div>
+          <div id="statVq" class="text-2xl font-extrabold tabular-nums text-[var(--success)] mt-1">٠ / ٠</div>
+        </div>
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">مواضع الحرف</div>
+          <div id="statPq" class="text-2xl font-extrabold tabular-nums text-[var(--primary)] mt-1">٠ / ٠</div>
+        </div>
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">الكلمات المركّبة</div>
+          <div id="statWords" class="text-2xl font-extrabold tabular-nums text-[var(--accent)] mt-1">٠ / ٨</div>
+        </div>
+      </div>
+
+      <!-- Color Coding & Display Settings -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-4">
+        <h2 class="text-base font-extrabold">التحكم الحي في الألوان والتشكيل والنطق</h2>
+
+        <!-- Live preview strip -->
+        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs text-[var(--muted-foreground)]">معاينة مباشرة لطريقة عرض الكلمات (مثال لحرف الباء):</div>
+          <div id="colorPreviewWord" class="text-3xl sm:text-4xl font-extrabold"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-3.5 flex items-center justify-between gap-3 cursor-pointer">
+            <div>
+              <div class="text-sm font-bold">تلوين الحرف المستهدف</div>
+              <div class="text-xs text-[var(--muted-foreground)]">تمييز الحرف المطلوب بلون بارز</div>
+            </div>
+            <input id="toggleColorTarget" type="checkbox" checked class="w-5 h-5 accent-[var(--primary)] cursor-pointer" />
+          </label>
+          <label class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-3.5 flex items-center justify-between gap-3 cursor-pointer">
+            <div>
+              <div class="text-sm font-bold">تلوين التشكيل والحركات</div>
+              <div class="text-xs text-[var(--muted-foreground)]">الفتحة والضمة والكسرة والسكون بلون مستقل</div>
+            </div>
+            <input id="toggleColorHarakaat" type="checkbox" checked class="w-5 h-5 accent-[var(--primary)] cursor-pointer" />
+          </label>
+          <label class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-3.5 flex items-center justify-between gap-3 cursor-pointer">
+            <div>
+              <div class="text-sm font-bold">إظهار التشكيل الكامل</div>
+              <div class="text-xs text-[var(--muted-foreground)]">يمكن إخفاؤه للتدريب على القراءة المجردة</div>
+            </div>
+            <input id="toggleHarakaat" type="checkbox" checked class="w-5 h-5 accent-[var(--primary)] cursor-pointer" />
+          </label>
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-bold">سرعة النطق الصوتي</div>
+              <div class="text-xs text-[var(--muted-foreground)]">ضبط سرعة قراءة الحرف والكلمة</div>
+            </div>
+            <select id="speechRate" class="rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-bold px-2.5 py-1.5 cursor-pointer">
+              <option value="0.62">بطيء جداً</option>
+              <option value="0.8" selected>بطيء</option>
+              <option value="1">عادي</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-[var(--muted-foreground)]">اختر ثنائي الألوان:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" data-palette-btn="coral-blue" class="pal-btn tab-active px-3 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-xs font-bold cursor-pointer">
+              أحمر للحرف + أزرق للتشكيل
+            </button>
+            <button type="button" data-palette-btn="blue-amber" class="pal-btn px-3 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-[var(--foreground)] text-xs font-bold cursor-pointer">
+              أزرق للحرف + برتقالي للتشكيل
+            </button>
+            <button type="button" data-palette-btn="coral-green" class="pal-btn px-3 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--background)] text-[var(--foreground)] text-xs font-bold cursor-pointer">
+              أحمر للحرف + أخضر للتشكيل
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Share lesson link -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold">مشاركة درس اليوم مع الأطفال أو أولياء الأمور</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">بعد نشر الموقع على رابط عام (مثل GitHub Pages أو Netlify)، يفتح الرابط مباشرة على الحرف الذي اخترته وألعابه.</p>
+          </div>
+          <button id="copyLessonLinkBtn" type="button"
+            class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold hover:opacity-90 cursor-pointer shrink-0">
+            📋 نسخ رابط الدرس
+          </button>
+        </div>
+        <div id="sharePreview" dir="ltr" class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3 py-2 text-xs font-mono text-[var(--muted-foreground)] overflow-x-auto whitespace-nowrap"></div>
+      </div>
+
+      <!-- Curriculum summary -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 text-xs sm:text-sm text-[var(--muted-foreground)] space-y-2">
+        <div class="font-extrabold text-[var(--foreground)]">محتوى المنصة الكاملة:</div>
+        <p>
+          يضم جميع الحروف الهجائية الـ <strong class="text-[var(--foreground)]">٢٨ حرفاً</strong>، ولكل حرف <strong class="text-[var(--foreground)]">٧ أمثلة للأصوات</strong> (فتحة، ضمة، كسرة، مد بالألف، مد بالواو، مد بالياء، سكون) + <strong class="text-[var(--foreground)]">٤ أمثلة للمواضع</strong> (أول، وسط، آخر متصل، آخر منفصل) — أي <strong class="text-[var(--foreground)]">٣٠٨ كلمة تعليمية مشكّلة ومصوّرة</strong>، مع <strong class="text-[var(--foreground)]">٦ ألعاب تفاعلية</strong> تتجدد تلقائياً لكل حرف.
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // FULL 28-LETTER CURRICULUM DATA
+    // Each letter:
+    //   char, name, match (array of base forms to color), rafs (non-connecting)
+    //   short: [fatha, damma, kasra] -> [syl, label, word, emoji]
+    //   long:  [alif, waw, ya]       -> [syl, label, word, emoji]
+    //   sukun: [syl, label, word, emoji]
+    //   pos:   [start, middle, end_conn, end_iso] -> [shape, word, emoji]
+    // =========================================================================
+    const LETTERS = [
+      { char:'أ', name:'حَرْفُ الأَلِفِ', match:['أ','إ','آ','ؤ','ئ'], rafs:true,
+        short:[['أَ','فَتْحَة','أَسَدٌ','🦁'],['أُ','ضَمَّة','أُذُنٌ','👂'],['إِ','كَسْرَة','إِبْرَةٌ','🪡']],
+        long:[['آ','مَدّ بِالأَلِف','مِرْآةٌ','🪞'],['ؤُو','مَدّ بِالوَاو','رُؤُوسٌ','🗣️'],['ئِي','مَدّ بِاليَاء','رَئِيسٌ','👨‍💼']],
+        sukun:['أْ','سُكُون','فَأْسٌ','🪓'],
+        pos:[['أ','أَرْنَبٌ','🐰'],['ـأ','فَأْسٌ','🪓'],['ـأ','خَطَأٌ','❌'],['أ','قَرَأَ','📖']] },
+
+      { char:'ب', name:'حَرْفُ البَاءِ', match:['ب'], rafs:false,
+        short:[['بَ','فَتْحَة','بَطَّةٌ','🦆'],['بُ','ضَمَّة','بُرْتُقَالٌ','🍊'],['بِ','كَسْرَة','بِطِّيخٌ','🍉']],
+        long:[['بَا','مَدّ بِالأَلِف','بَابٌ','🚪'],['بُو','مَدّ بِالوَاو','بُومَةٌ','🦉'],['بِي','مَدّ بِاليَاء','طَبِيبٌ','🩺']],
+        sukun:['بْ','سُكُون','حَبْلٌ','🪢'],
+        pos:[['بـ','بَيْتٌ','🏠'],['ـبـ','طَبَقٌ','🍽️'],['ـب','كَلْبٌ','🐶'],['ب','بَابٌ','🚪']] },
+
+      { char:'ت', name:'حَرْفُ التَّاءِ', match:['ت'], rafs:false,
+        short:[['تَ','فَتْحَة','تَمْرٌ','🌴'],['تُ','ضَمَّة','تُفَّاحٌ','🍎'],['تِ','كَسْرَة','تِمْسَاحٌ','🐊']],
+        long:[['تَا','مَدّ بِالأَلِف','تَاجٌ','👑'],['تُو','مَدّ بِالوَاو','تُوتٌ','🫐'],['تِي','مَدّ بِاليَاء','مَفَاتِيحُ','🔑']],
+        sukun:['تْ','سُكُون','كَتْكُوتٌ','🐥'],
+        pos:[['تـ','تَمْرٌ','🌴'],['ـتـ','كِتَابٌ','📘'],['ـت','بَيْتٌ','🏠'],['ت','حُوتٌ','🐋']] },
+
+      { char:'ث', name:'حَرْفُ الثَّاءِ', match:['ث'], rafs:false,
+        short:[['ثَ','فَتْحَة','ثَعْلَبٌ','🦊'],['ثُ','ضَمَّة','ثُعْبَانٌ','🐍'],['ثِ','كَسْرَة','ثِيَابٌ','👕']],
+        long:[['ثَا','مَدّ بِالأَلِف','تِمْثَالٌ','🗽'],['ثُو','مَدّ بِالوَاو','ثُومٌ','🧄'],['ثِي','مَدّ بِاليَاء','كَثِيرٌ','✨']],
+        sukun:['ثْ','سُكُون','اثْنَانِ','2️⃣'],
+        pos:[['ثـ','ثَوْرٌ','🐂'],['ـثـ','مُثَلَّثٌ','🔺'],['ـث','لَيْثٌ','🦁'],['ث','أَثَاثٌ','🛋️']] },
+
+      { char:'ج', name:'حَرْفُ الجِيمِ', match:['ج'], rafs:false,
+        short:[['جَ','فَتْحَة','جَمَلٌ','🐪'],['جُ','ضَمَّة','جُبْنٌ','🧀'],['جِ','كَسْرَة','جِسْرٌ','🌉']],
+        long:[['جَا','مَدّ بِالأَلِف','دَجَاجٌ','🐔'],['جُو','مَدّ بِالوَاو','نُجُومٌ','🌟'],['جِي','مَدّ بِاليَاء','عَجِينٌ','🥟']],
+        sukun:['جْ','سُكُون','نَجْمٌ','⭐'],
+        pos:[['جـ','جَزَرٌ','🥕'],['ـجـ','شَجَرَةٌ','🌳'],['ـج','ثَلْجٌ','❄️'],['ج','بُرْجٌ','🗼']] },
+
+      { char:'ح', name:'حَرْفُ الحَاءِ', match:['ح'], rafs:false,
+        short:[['حَ','فَتْحَة','حَمَامَةٌ','🕊️'],['حُ','ضَمَّة','حُمُّصٌ','🧆'],['حِ','كَسْرَة','حِصَانٌ','🐴']],
+        long:[['حَا','مَدّ بِالأَلِف','حَافِلَةٌ','🚌'],['حُو','مَدّ بِالوَاو','حُوتٌ','🐋'],['حِي','مَدّ بِاليَاء','طَحِينٌ','🌾']],
+        sukun:['حْ','سُكُون','نَحْلَةٌ','🐝'],
+        pos:[['حـ','حَقِيبَةٌ','🎒'],['ـحـ','سُلَحْفَاةٌ','🐢'],['ـح','مِلْحٌ','🧂'],['ح','مِفْتَاحٌ','🔑']] },
+
+      { char:'خ', name:'حَرْفُ الخَاءِ', match:['خ'], rafs:false,
+        short:[['خَ','فَتْحَة','خَرُوفٌ','🐑'],['خُ','ضَمَّة','خُبْزٌ','🍞'],['خِ','كَسْرَة','خِيَارٌ','🥒']],
+        long:[['خَا','مَدّ بِالأَلِف','خَاتَمٌ','💍'],['خُو','مَدّ بِالوَاو','صُخُورٌ','🪨'],['خِي','مَدّ بِاليَاء','نَخِيلٌ','🌴']],
+        sukun:['خْ','سُكُون','نَخْلَةٌ','🌴'],
+        pos:[['خـ','خَيْمَةٌ','⛺'],['ـخـ','مِخَدَّةٌ','🛏️'],['ـخ','بِطِّيخٌ','🍉'],['خ','خَوْخٌ','🍑']] },
+
+      { char:'د', name:'حَرْفُ الدَّالِ', match:['د'], rafs:true,
+        short:[['دَ','فَتْحَة','دَرَّاجَةٌ','🚲'],['دُ','ضَمَّة','دُبٌّ','🐻'],['دِ','كَسْرَة','دِرْعٌ','🛡️']],
+        long:[['دَا','مَدّ بِالأَلِف','دَارٌ','🏠'],['دُو','مَدّ بِالوَاو','دُودَةٌ','🐛'],['دِي','مَدّ بِاليَاء','دِيكٌ','🐓']],
+        sukun:['دْ','سُكُون','هُدْهُدٌ','🐦'],
+        pos:[['د','دُبٌّ','🐻'],['ـد','مَدْرَسَةٌ','🏫'],['ـد','يَدٌ','✋'],['د','وَرْدٌ','🌹']] },
+
+      { char:'ذ', name:'حَرْفُ الذَّالِ', match:['ذ'], rafs:true,
+        short:[['ذَ','فَتْحَة','ذَهَبٌ','🥇'],['ذُ','ضَمَّة','ذُرَةٌ','🌽'],['ذِ','كَسْرَة','ذِئْبٌ','🐺']],
+        long:[['ذَا','مَدّ بِالأَلِف','حِذَاءٌ','👟'],['ذُو','مَدّ بِالوَاو','بُذُورٌ','🌱'],['ذِي','مَدّ بِاليَاء','لَذِيذٌ','😋']],
+        sukun:['ذْ','سُكُون','مِذْيَاعٌ','📻'],
+        pos:[['ذ','ذَيْلٌ','🐈'],['ـذ','نَافِذَةٌ','🪟'],['ـذ','قُنْفُذٌ','🦔'],['ذ','أُسْتَاذٌ','👨‍🏫']] },
+
+      { char:'ر', name:'حَرْفُ الرَّاءِ', match:['ر'], rafs:true,
+        short:[['رَ','فَتْحَة','رَجُلٌ','👨'],['رُ','ضَمَّة','رُزٌّ','🍚'],['رِ','كَسْرَة','رِجْلٌ','🦵']],
+        long:[['رَا','مَدّ بِالأَلِف','فَرَاشَةٌ','🦋'],['رُو','مَدّ بِالوَاو','خَرُوفٌ','🐑'],['رِي','مَدّ بِاليَاء','رِيشَةٌ','🪶']],
+        sukun:['رْ','سُكُون','وَرْدَةٌ','🌹'],
+        pos:[['ر','رَجُلٌ','👨'],['ـر','مَرْكَبٌ','⛵'],['ـر','قَمَرٌ','🌙'],['ر','جَزَرٌ','🥕']] },
+
+      { char:'ز', name:'حَرْفُ الزَّايِ', match:['ز'], rafs:true,
+        short:[['زَ','فَتْحَة','زَرَافَةٌ','🦒'],['زُ','ضَمَّة','زُهُورٌ','💐'],['زِ','كَسْرَة','زِرٌّ','🔘']],
+        long:[['زَا','مَدّ بِالأَلِف','غَزَالٌ','🦌'],['زُو','مَدّ بِالوَاو','يَزُورُ','🏡'],['زِي','مَدّ بِاليَاء','جَزِيرَةٌ','🏝️']],
+        sukun:['زْ','سُكُون','مِزْمَارٌ','🪈'],
+        pos:[['ز','زَهْرَةٌ','🌸'],['ـز','مِزْمَارٌ','🪈'],['ـز','خُبْزٌ','🍞'],['ز','مَوْزٌ','🍌']] },
+
+      { char:'س', name:'حَرْفُ السِّينِ', match:['س'], rafs:false,
+        short:[['سَ','فَتْحَة','سَمَكَةٌ','🐟'],['سُ','ضَمَّة','سُلَحْفَاةٌ','🐢'],['سِ','كَسْرَة','سِنٌّ','🦷']],
+        long:[['سَا','مَدّ بِالأَلِف','سَاعَةٌ','⏰'],['سُو','مَدّ بِالوَاو','أُسُودٌ','🦁'],['سِي','مَدّ بِاليَاء','غَسِيلٌ','🧺']],
+        sukun:['سْ','سُكُون','مَسْجِدٌ','🕌'],
+        pos:[['سـ','سَيَّارَةٌ','🚗'],['ـسـ','عَسَلٌ','🍯'],['ـس','شَمْسٌ','☀️'],['س','أَنَانَاسٌ','🍍']] },
+
+      { char:'ش', name:'حَرْفُ الشِّينِ', match:['ش'], rafs:false,
+        short:[['شَ','فَتْحَة','شَمْسٌ','☀️'],['شُ','ضَمَّة','شُرْطِيٌّ','👮'],['شِ','كَسْرَة','شِتَاءٌ','❄️']],
+        long:[['شَا','مَدّ بِالأَلِف','شَايٌ','🍵'],['شُو','مَدّ بِالوَاو','قُشُورٌ','🍊'],['شِي','مَدّ بِاليَاء','نَشِيطٌ','🏃']],
+        sukun:['شْ','سُكُون','عُشْبٌ','🌿'],
+        pos:[['شـ','شَجَرَةٌ','🌳'],['ـشـ','خَشَبٌ','🪵'],['ـش','عُشٌّ','🪺'],['ش','قِرْشٌ','🦈']] },
+
+      { char:'ص', name:'حَرْفُ الصَّادِ', match:['ص'], rafs:false,
+        short:[['صَ','فَتْحَة','صَقْرٌ','🦅'],['صُ','ضَمَّة','صُنْدُوقٌ','📦'],['صِ','كَسْرَة','صِفْرٌ','0️⃣']],
+        long:[['صَا','مَدّ بِالأَلِف','صَابُونٌ','🧼'],['صُو','مَدّ بِالوَاو','صُوصٌ','🐥'],['صِي','مَدّ بِاليَاء','عَصِيرٌ','🧃']],
+        sukun:['صْ','سُكُون','عُصْفُورٌ','🐦'],
+        pos:[['صـ','صَبَاحٌ','🌅'],['ـصـ','قَصْرٌ','🏰'],['ـص','قَمِيصٌ','👕'],['ص','إِجَّاصٌ','🍐']] },
+
+      { char:'ض', name:'حَرْفُ الضَّادِ', match:['ض'], rafs:false,
+        short:[['ضَ','فَتْحَة','ضَفْدَعٌ','🐸'],['ضُ','ضَمَّة','ضُبَّاطٌ','👮'],['ضِ','كَسْرَة','ضِيَافَةٌ','🤝']],
+        long:[['ضَا','مَدّ بِالأَلِف','فَضَاءٌ','🚀'],['ضُو','مَدّ بِالوَاو','وُضُوءٌ','💧'],['ضِي','مَدّ بِاليَاء','رَضِيعٌ','👶']],
+        sukun:['ضْ','سُكُون','مَضْرِبٌ','🎾'],
+        pos:[['ضـ','ضَوْءٌ','💡'],['ـضـ','خُضَارٌ','🥦'],['ـض','بَيْضٌ','🥚'],['ض','أَرْضٌ','🌍']] },
+
+      { char:'ط', name:'حَرْفُ الطَّاءِ', match:['ط'], rafs:false,
+        short:[['طَ','فَتْحَة','طَمَاطِمُ','🍅'],['طُ','ضَمَّة','طُيُورٌ','🐦'],['طِ','كَسْرَة','طِفْلٌ','👶']],
+        long:[['طَا','مَدّ بِالأَلِف','طَائِرَةٌ','✈️'],['طُو','مَدّ بِالوَاو','فُطُورٌ','🥐'],['طِي','مَدّ بِاليَاء','طِينٌ','🧱']],
+        sukun:['طْ','سُكُون','مَطْبَخٌ','🍳'],
+        pos:[['طـ','طَاوُوسٌ','🦚'],['ـطـ','بَطَّةٌ','🦆'],['ـط','مِشْطٌ','🪮'],['ط','أُخْطُبُوطٌ','🐙']] },
+
+      { char:'ظ', name:'حَرْفُ الظَّاءِ', match:['ظ'], rafs:false,
+        short:[['ظَ','فَتْحَة','ظَرْفٌ','✉️'],['ظُ','ضَمَّة','ظُفْرٌ','💅'],['ظِ','كَسْرَة','ظِلٌّ','🌳']],
+        long:[['ظَا','مَدّ بِالأَلِف','نَظَّارَةٌ','👓'],['ظُو','مَدّ بِالوَاو','مَحْظُوظٌ','🍀'],['ظِي','مَدّ بِاليَاء','نَظِيفٌ','🧼']],
+        sukun:['ظْ','سُكُون','عَظْمٌ','🦴'],
+        pos:[['ظـ','ظَبْيٌ','🦌'],['ـظـ','مِظَلَّةٌ','☂️'],['ـظ','يَقِظٌ','👀'],['ظ','مَحْظُوظٌ','🍀']] },
+
+      { char:'ع', name:'حَرْفُ العَيْنِ', match:['ع'], rafs:false,
+        short:[['عَ','فَتْحَة','عَسَلٌ','🍯'],['عُ','ضَمَّة','عُصْفُورٌ','🐦'],['عِ','كَسْرَة','عِنَبٌ','🍇']],
+        long:[['عَا','مَدّ بِالأَلِف','طَعَامٌ','🍲'],['عُو','مَدّ بِالوَاو','عُودٌ','🪕'],['عِي','مَدّ بِاليَاء','سَعِيدٌ','😄']],
+        sukun:['عْ','سُكُون','ثَعْلَبٌ','🦊'],
+        pos:[['عـ','عَيْنٌ','👁️'],['ـعـ','مِلْعَقَةٌ','🥄'],['ـع','شَمْعٌ','🕯️'],['ع','ذِرَاعٌ','💪']] },
+
+      { char:'غ', name:'حَرْفُ الغَيْنِ', match:['غ'], rafs:false,
+        short:[['غَ','فَتْحَة','غَزَالٌ','🦌'],['غُ','ضَمَّة','غُرَابٌ','🐦‍⬛'],['غِ','كَسْرَة','غِذَاءٌ','🥗']],
+        long:[['غَا','مَدّ بِالأَلِف','غَابَةٌ','🌲'],['غُو','مَدّ بِالوَاو','مَشْغُولٌ','💼'],['غِي','مَدّ بِاليَاء','صَغِيرٌ','🐣']],
+        sukun:['غْ','سُكُون','أَغْنَامٌ','🐑'],
+        pos:[['غـ','غَيْمَةٌ','☁️'],['ـغـ','بَبَّغَاءُ','🦜'],['ـغ','صَمْغٌ','🧴'],['غ','دِمَاغٌ','🧠']] },
+
+      { char:'ف', name:'حَرْفُ الفَاءِ', match:['ف'], rafs:false,
+        short:[['فَ','فَتْحَة','فَرَاشَةٌ','🦋'],['فُ','ضَمَّة','فُلْفُلٌ','🌶️'],['فِ','كَسْرَة','فِنْجَانٌ','☕']],
+        long:[['فَا','مَدّ بِالأَلِف','فَارِسٌ','🏇'],['فُو','مَدّ بِالوَاو','عُصْفُورٌ','🐦'],['فِي','مَدّ بِاليَاء','فِيلٌ','🐘']],
+        sukun:['فْ','سُكُون','ضِفْدَعٌ','🐸'],
+        pos:[['فـ','فَأْرٌ','🐭'],['ـفـ','قُفْلٌ','🔒'],['ـف','أَنْفٌ','👃'],['ف','خَرُوفٌ','🐑']] },
+
+      { char:'ق', name:'حَرْفُ القَافِ', match:['ق'], rafs:false,
+        short:[['قَ','فَتْحَة','قَلَمٌ','✏️'],['قُ','ضَمَّة','قُفْلٌ','🔒'],['قِ','كَسْرَة','قِطٌّ','🐱']],
+        long:[['قَا','مَدّ بِالأَلِف','قَارِبٌ','🚤'],['قُو','مَدّ بِالوَاو','نُقُودٌ','💰'],['قِي','مَدّ بِاليَاء','حَقِيبَةٌ','🎒']],
+        sukun:['قْ','سُكُون','صَقْرٌ','🦅'],
+        pos:[['قـ','قَمَرٌ','🌙'],['ـقـ','بَقَرَةٌ','🐄'],['ـق','طَبَقٌ','🍽️'],['ق','وَرَقٌ','📄']] },
+
+      { char:'ك', name:'حَرْفُ الكَافِ', match:['ك'], rafs:false,
+        short:[['كَ','فَتْحَة','كَلْبٌ','🐶'],['كُ','ضَمَّة','كُرَةٌ','⚽'],['كِ','كَسْرَة','كِتَابٌ','📘']],
+        long:[['كَا','مَدّ بِالأَلِف','كَاتِبٌ','✍️'],['كُو','مَدّ بِالوَاو','كُوبٌ','🥛'],['كِي','مَدّ بِاليَاء','كِيسٌ','🛍️']],
+        sukun:['كْ','سُكُون','مَكْتَبٌ','🪑'],
+        pos:[['كـ','كُرْسِيٌّ','🪑'],['ـكـ','سَمَكَةٌ','🐟'],['ـك','دِيكٌ','🐓'],['ك','شُبَّاكٌ','🪟']] },
+
+      { char:'ل', name:'حَرْفُ اللَّامِ', match:['ل'], rafs:false,
+        short:[['لَ','فَتْحَة','لَبَنٌ','🥛'],['لُ','ضَمَّة','لُعْبَةٌ','🧸'],['لِ','كَسْرَة','لِسَانٌ','👅']],
+        long:[['لَا','مَدّ بِالأَلِف','هِلَالٌ','🌙'],['لُو','مَدّ بِالوَاو','بَالُونٌ','🎈'],['لِي','مَدّ بِاليَاء','جَلِيدٌ','🧊']],
+        sukun:['لْ','سُكُون','كَلْبٌ','🐶'],
+        pos:[['لـ','لَيْمُونٌ','🍋'],['ـلـ','قَلَمٌ','✏️'],['ـل','جَمَلٌ','🐪'],['ل','غَزَالٌ','🦌']] },
+
+      { char:'م', name:'حَرْفُ المِيمِ', match:['م'], rafs:false,
+        short:[['مَ','فَتْحَة','مَوْزٌ','🍌'],['مُ','ضَمَّة','مُعَلِّمٌ','👨‍🏫'],['مِ','كَسْرَة','مِفْتَاحٌ','🔑']],
+        long:[['مَا','مَدّ بِالأَلِف','مَاءٌ','💧'],['مُو','مَدّ بِالوَاو','لَيْمُونٌ','🍋'],['مِي','مَدّ بِاليَاء','قَمِيصٌ','👕']],
+        sukun:['مْ','سُكُون','شَمْسٌ','☀️'],
+        pos:[['مـ','مَدْرَسَةٌ','🏫'],['ـمـ','قَمَرٌ','🌙'],['ـم','عَلَمٌ','🚩'],['م','ثُومٌ','🧄']] },
+
+      { char:'ن', name:'حَرْفُ النُّونِ', match:['ن'], rafs:false,
+        short:[['نَ','فَتْحَة','نَحْلَةٌ','🐝'],['نُ','ضَمَّة','نُجُومٌ','⭐'],['نِ','كَسْرَة','نِمْرٌ','🐅']],
+        long:[['نَا','مَدّ بِالأَلِف','نَافِذَةٌ','🪟'],['نُو','مَدّ بِالوَاو','فَانُوسٌ','🏮'],['نِي','مَدّ بِاليَاء','رَنِينٌ','🔔']],
+        sukun:['نْ','سُكُون','بِنْتٌ','👧'],
+        pos:[['نـ','نَحْلَةٌ','🐝'],['ـنـ','مِنْدِيلٌ','🧻'],['ـن','عَيْنٌ','👁️'],['ن','لِسَانٌ','👅']] },
+
+      { char:'ه', name:'حَرْفُ الهَاءِ', match:['ه'], rafs:false,
+        short:[['هَ','فَتْحَة','هَرَمٌ','🏜️'],['هُ','ضَمَّة','هُدْهُدٌ','🐦'],['هِ','كَسْرَة','هِلَالٌ','🌙']],
+        long:[['هَا','مَدّ بِالأَلِف','هَاتِفٌ','📱'],['هُو','مَدّ بِالوَاو','زُهُورٌ','💐'],['هِي','مَدّ بِاليَاء','شَهِيرٌ','⭐']],
+        sukun:['هْ','سُكُون','نَهْرٌ','🏞️'],
+        pos:[['هـ','هَدِيَّةٌ','🎁'],['ـهـ','فَهْدٌ','🐆'],['ـه','وَجْهٌ','😀'],['ه','مِيَاهٌ','💧']] },
+
+      { char:'و', name:'حَرْفُ الوَاوِ', match:['و'], rafs:true,
+        short:[['وَ','فَتْحَة','وَرْدَةٌ','🌹'],['وُ','ضَمَّة','وُرُودٌ','💐'],['وِ','كَسْرَة','وِسَامٌ','🏅']],
+        long:[['وَا','مَدّ بِالأَلِف','أَلْوَانٌ','🎨'],['وُو','مَدّ بِالوَاو','طَاوُوسٌ','🦚'],['وِي','مَدّ بِاليَاء','طَوِيلٌ','📏']],
+        sukun:['وْ','سُكُون','قَوْسٌ','🌈'],
+        pos:[['و','وَلَدٌ','👦'],['ـو','كُوبٌ','🥛'],['ـو','دَلْوٌ','🪣'],['و','جَرْوٌ','🐶']] },
+
+      { char:'ي', name:'حَرْفُ اليَاءِ', match:['ي'], rafs:false,
+        short:[['يَ','فَتْحَة','يَدٌ','✋'],['يُ','ضَمَّة','يُحِبُّ','❤️'],['يِ','كَسْرَة','طَيِّبٌ','😊']],
+        long:[['يَا','مَدّ بِالأَلِف','طَيَّارٌ','✈️'],['يُو','مَدّ بِالوَاو','طُيُورٌ','🐦'],['يِي','مَدّ بِاليَاء','مَلَايِينُ','🔢']],
+        sukun:['يْ','سُكُون','بَيْتٌ','🏠'],
+        pos:[['يـ','يَاسَمِينٌ','🌼'],['ـيـ','عَيْنٌ','👁️'],['ـي','كُرْسِيٌّ','🪑'],['ي','شَايٌ','🍵']] },
+    ];
+
+    const BUILDER_WORDS = [
+      { emoji:'🚪', word:'بَابٌ', tag:'مَدّ بِالأَلِف', tiles:['بَ','ا','ب'] },
+      { emoji:'🫐', word:'تُوتٌ', tag:'مَدّ بِالوَاو', tiles:['تُ','و','ت'] },
+      { emoji:'🐘', word:'فِيلٌ', tag:'مَدّ بِاليَاء', tiles:['فِ','ي','ل'] },
+      { emoji:'🐓', word:'دِيكٌ', tag:'مَدّ بِاليَاء', tiles:['دِ','ي','ك'] },
+      { emoji:'🦁', word:'أَسَدٌ', tag:'حركات قصيرة', tiles:['أَ','سَ','د'] },
+      { emoji:'✏️', word:'قَلَمٌ', tag:'حركات قصيرة', tiles:['قَ','لَ','م'] },
+      { emoji:'🐪', word:'جَمَلٌ', tag:'حركات قصيرة', tiles:['جَ','مَ','ل'] },
+      { emoji:'🏠', word:'بَيْتٌ', tag:'سُكُون (يْ)', tiles:['بَ','يْ','ت'] },
+    ];
+
+    const POS_META = [
+      { key:'start', title:'أول الكلمة' },
+      { key:'middle', title:'وسط الكلمة' },
+      { key:'end_conn', title:'آخر الكلمة (متصل)' },
+      { key:'end_iso', title:'آخر الكلمة (منفصل)' },
+    ];
+
+    const HARAKAAT_RE = /[\u064B-\u065F\u0670]/g;
+    const stripH = (s) => s.replace(HARAKAAT_RE, '');
+    const esc = (s) => s.replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const toAr = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+    const shuffle = (arr) => {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    const state = {
+      stars: 0,
+      streak: 0,
+      soundOn: true,
+      showHarakaat: true,
+      colorTarget: true,
+      colorHarakaat: true,
+      speechRate: 0.8,
+      palette: 'coral-blue',
+      activeLetterIdx: 0,
+      exploredSet: new Set([0]),
+      // Vowel Quiz
+      vqScopeCurrentOnly: false,
+      vqListenOnly: false,
+      vqPool: [],
+      vqIdx: 0,
+      vqAnswered: false,
+      vqCorrect: 0,
+      vqAttempts: 0,
+      // Position Quiz
+      pqScopeCurrentOnly: false,
+      pqPool: [],
+      pqIdx: 0,
+      pqAnswered: false,
+      pqCorrect: 0,
+      pqAttempts: 0,
+      // Word Builder
+      builderIdx: 0,
+      builderSolvedSet: new Set(),
+      builderPlaced: [],
+      builderShuffled: [],
+      builderSolved: false,
+    };
+
+    // =========================================================================
+    // TWO-LAYER ARABIC COLOR RENDERER
+    // Keeps full combining-mark shaping intact while coloring target letters
+    // and diacritics in separate high-contrast colors.
+    // =========================================================================
+    function buildBaseMarkup(plainText, matchChars) {
+      if (!state.colorTarget || !matchChars || !matchChars.length) {
+        return esc(plainText);
+      }
+      const set = new Set(matchChars);
+      let out = '';
+      for (let i = 0; i < plainText.length; i++) {
+        const ch = plainText[i];
+        const next = plainText[i + 1];
+        // Preserve ل+ا ligature alignment when highlighting ل
+        if (ch === 'ل' && next && 'اأإآ'.includes(next) && (set.has('ل') || set.has(next))) {
+          out += `<span class="hl-t">${esc(ch + next)}</span>`;
+          i++;
+        } else if (set.has(ch)) {
+          out += `<span class="hl-t">${esc(ch)}</span>`;
+        } else {
+          out += esc(ch);
+        }
+      }
+      return out;
+    }
+
+    function renderColoredWord(word, matchChars) {
+      const plain = stripH(word);
+      if (!state.showHarakaat) {
+        return `<span class="inline-block leading-[1.8] whitespace-nowrap">${buildBaseMarkup(plain, matchChars)}</span>`;
+      }
+      if (!state.colorHarakaat) {
+        // Single-layer color target only (diacritics follow letter color)
+        if (!state.colorTarget || !matchChars || !matchChars.length) {
+          return `<span class="inline-block leading-[1.8] whitespace-nowrap">${esc(word)}</span>`;
+        }
+        const set = new Set(matchChars);
+        const groups = [];
+        for (const ch of word) {
+          if (HARAKAAT_RE.test(ch)) {
+            HARAKAAT_RE.lastIndex = 0;
+            if (groups.length) groups[groups.length - 1].text += ch;
+            else groups.push({ base: ch, text: ch });
+          } else {
+            groups.push({ base: ch, text: ch });
+          }
+        }
+        let html = '';
+        for (let i = 0; i < groups.length; i++) {
+          const g = groups[i];
+          const next = groups[i + 1];
+          if (g.base === 'ل' && next && 'اأإآ'.includes(next.base) && (set.has('ل') || set.has(next.base))) {
+            html += `<span class="hl-t">${esc(g.text + next.text)}</span>`;
+            i++;
+          } else if (set.has(g.base)) {
+            html += `<span class="hl-t">${esc(g.text)}</span>`;
+          } else {
+            html += esc(g.text);
+          }
+        }
+        return `<span class="inline-block leading-[1.8] whitespace-nowrap">${html}</span>`;
+      }
+      // Dual-layer: intact vocalized text in haraka color + base-only overlay
+      return `<span class="ar-layered"><span class="ar-layer-base">${esc(word)}</span><span class="ar-layer-top" aria-hidden="true">${buildBaseMarkup(plain, matchChars)}</span></span>`;
+    }
+
+    // =========================================================================
+    // AUDIO
+    // =========================================================================
+    function playChime(ok) {
+      if (!state.soundOn) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new Ctx();
+        const now = ctx.currentTime;
+        const notes = ok ? [523.25, 659.25, 783.99] : [260, 210];
+        notes.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = ok ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(f, now + i * 0.08);
+          gain.gain.setValueAtTime(0.08, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.19);
+        });
+      } catch (_) {}
+    }
+
+    function speakArabic(text) {
+      if (!state.soundOn || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ar-SA';
+        u.rate = state.speechRate;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+
+    function updateStats() {
+      document.getElementById('totalStars').textContent = toAr(state.stars);
+      document.getElementById('streakCount').textContent = toAr(state.streak);
+      document.getElementById('exploredCounter').textContent = `${toAr(state.exploredSet.size)} / ٢٨`;
+      document.getElementById('statLetters').textContent = `${toAr(state.exploredSet.size)} / ٢٨`;
+      document.getElementById('statVq').textContent = `${toAr(state.vqCorrect)} / ${toAr(state.vqAttempts)}`;
+      document.getElementById('statPq').textContent = `${toAr(state.pqCorrect)} / ${toAr(state.pqAttempts)}`;
+      document.getElementById('statWords').textContent = `${toAr(state.builderSolvedSet.size)} / ${toAr(BUILDER_WORDS.length)}`;
+    }
+
+    function addReward(n = 1) {
+      state.stars += n;
+      state.streak += 1;
+      updateStats();
+    }
+
+    // =========================================================================
+    // NAVIGATION TABS
+    // =========================================================================
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.tab;
+        tabBtns.forEach((b) => {
+          const active = b.dataset.tab === id;
+          b.classList.toggle('tab-active', active);
+          b.classList.toggle('text-[var(--foreground)]', !active);
+        });
+        ['explore', 'vowelQuiz', 'games', 'teacher'].forEach((sec) => {
+          document.getElementById(`tab-${sec}`).classList.toggle('hidden', sec !== id);
+        });
+        updateStats();
+      });
+    });
+
+    document.getElementById('soundToggle').addEventListener('click', (e) => {
+      state.soundOn = !state.soundOn;
+      e.currentTarget.textContent = state.soundOn ? '🔊 الصوت' : '🔇 صامت';
+    });
+
+    // =========================================================================
+    // TAB 1: EXPLORE ALL 28 LETTERS
+    // =========================================================================
+    function renderLetterBar() {
+      const bar = document.getElementById('letterBar');
+      bar.innerHTML = '';
+      LETTERS.forEach((item, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = item.char;
+        const active = i === state.activeLetterIdx;
+        btn.className = `h-10 sm:h-11 rounded-xl border text-lg sm:text-xl font-extrabold transition cursor-pointer relative flex items-center justify-center ${
+          active
+            ? 'letter-active'
+            : 'border-[var(--card-border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]'
+        }`;
+        if (state.exploredSet.has(i) && !active) {
+          const dot = document.createElement('span');
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-[var(--success)] absolute top-1 left-1';
+          btn.appendChild(dot);
+        }
+        btn.addEventListener('click', () => {
+          state.activeLetterIdx = i;
+          state.exploredSet.add(i);
+          renderExplore();
+          regeneratePerLetterGames();
+          speakArabic(item.name);
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function createSoundCard([syl, label, word, emoji], kind, matchChars) {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'pop-in text-right rounded-2xl border-2 border-[var(--card-border)] bg-[var(--card)] p-4 hover:border-[var(--primary)] active:scale-[0.98] transition cursor-pointer flex flex-col gap-2 w-full';
+      const barHtml = kind === 'short'
+        ? '<div class="vowel-short-bar"></div>'
+        : kind === 'long'
+          ? '<div class="vowel-long-bar"></div>'
+          : '<div class="flex items-center gap-1.5"><div class="vowel-sukun-dot"></div><span class="text-xs text-[var(--warning)] font-bold">وقفة لطيفة</span></div>';
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2 w-full">
+          <div class="space-y-1">
+            <div class="text-4xl font-extrabold">${renderColoredWord(syl, matchChars)}</div>
+            ${barHtml}
+          </div>
+          <div class="text-4xl select-none">${emoji}</div>
+        </div>
+        <div class="w-full pt-2 border-t border-[var(--card-border)] flex items-center justify-between gap-2">
+          <div>
+            <div class="text-2xl font-extrabold">${renderColoredWord(word, matchChars)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] font-medium">${label}</div>
+          </div>
+          <span class="text-sm px-2.5 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--background)]">🔊</span>
+        </div>
+      `;
+      card.addEventListener('click', () => {
+        speakArabic(`${syl} ... ${word}`);
+        card.classList.add('border-[var(--primary)]');
+        setTimeout(() => card.classList.remove('border-[var(--primary)]'), 320);
+      });
+      return card;
+    }
+
+    function renderExplore() {
+      const item = LETTERS[state.activeLetterIdx];
+      renderLetterBar();
+      document.getElementById('heroLetter').textContent = item.char;
+      document.getElementById('heroName').textContent = state.showHarakaat ? item.name : stripH(item.name);
+      document.getElementById('heroBadge').classList.toggle('hidden', !item.rafs);
+
+      const shortWrap = document.getElementById('shortCards');
+      const longWrap = document.getElementById('longCards');
+      const sukunWrap = document.getElementById('sukunCard');
+      const posWrap = document.getElementById('positionCards');
+      shortWrap.innerHTML = '';
+      longWrap.innerHTML = '';
+      sukunWrap.innerHTML = '';
+      posWrap.innerHTML = '';
+
+      item.short.forEach((arr) => shortWrap.appendChild(createSoundCard(arr, 'short', item.match)));
+      item.long.forEach((arr) => longWrap.appendChild(createSoundCard(arr, 'long', item.match)));
+
+      const sCard = createSoundCard(item.sukun, 'sukun', item.match);
+      sCard.classList.add('sm:max-w-md');
+      sukunWrap.appendChild(sCard);
+
+      item.pos.forEach(([shape, word, emoji], idx) => {
+        const pCard = document.createElement('button');
+        pCard.type = 'button';
+        pCard.className = 'pop-in text-right rounded-2xl border-2 border-[var(--card-border)] bg-[var(--card)] p-4 hover:border-[var(--primary)] active:scale-[0.98] transition cursor-pointer flex flex-col gap-2';
+        pCard.innerHTML = `
+          <div class="flex items-center justify-between gap-2 w-full">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">${POS_META[idx].title}</span>
+            <span class="text-2xl font-extrabold hl-t">${shape}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 w-full pt-2 border-t border-[var(--card-border)]">
+            <div class="text-2xl font-extrabold">${renderColoredWord(word, item.match)}</div>
+            <span class="text-3xl select-none">${emoji}</span>
+          </div>
+        `;
+        pCard.addEventListener('click', () => speakArabic(`${POS_META[idx].title} ... ${word}`));
+        posWrap.appendChild(pCard);
+      });
+
+      document.getElementById('colorPreviewWord').innerHTML = renderColoredWord('بُرْتُقَالٌ', ['ب']);
+      updateStats();
+    }
+
+    document.getElementById('speakLetterBtn').addEventListener('click', () => speakArabic(LETTERS[state.activeLetterIdx].name));
+    document.getElementById('prevLetterBtn').addEventListener('click', () => {
+      state.activeLetterIdx = (state.activeLetterIdx - 1 + LETTERS.length) % LETTERS.length;
+      state.exploredSet.add(state.activeLetterIdx);
+      renderExplore();
+      regeneratePerLetterGames();
+      speakArabic(LETTERS[state.activeLetterIdx].name);
+    });
+    document.getElementById('nextLetterBtn').addEventListener('click', () => {
+      state.activeLetterIdx = (state.activeLetterIdx + 1) % LETTERS.length;
+      state.exploredSet.add(state.activeLetterIdx);
+      renderExplore();
+      regeneratePerLetterGames();
+      speakArabic(LETTERS[state.activeLetterIdx].name);
+    });
+
+    // =========================================================================
+    // TAB 2: 3-WAY VOWEL QUIZ (SHORT / LONG / SUKUN)
+    // =========================================================================
+    function buildVqPool() {
+      const source = state.vqScopeCurrentOnly ? [LETTERS[state.activeLetterIdx]] : LETTERS;
+      const all = [];
+      source.forEach((L) => {
+        L.short.forEach(([syl, label, word, emoji]) => all.push({ syl, label, word, emoji, type:'short', match:L.match }));
+        L.long.forEach(([syl, label, word, emoji]) => all.push({ syl, label, word, emoji, type:'long', match:L.match }));
+        const [syl, label, word, emoji] = L.sukun;
+        all.push({ syl, label, word, emoji, type:'sukun', match:L.match });
+      });
+      state.vqPool = shuffle(all).slice(0, state.vqScopeCurrentOnly ? 7 : 10);
+      state.vqIdx = 0;
+      document.getElementById('vqActiveView').classList.remove('hidden');
+      document.getElementById('vqFinishView').classList.add('hidden');
+      renderVqQuestion();
+    }
+
+    function renderVqQuestion() {
+      const q = state.vqPool[state.vqIdx];
+      state.vqAnswered = false;
+      document.getElementById('vqProgress').textContent = `سؤال ${toAr(state.vqIdx + 1)} / ${toAr(state.vqPool.length)}`;
+      const p = document.getElementById('vqPrompt');
+      const h = document.getElementById('vqHint');
+      if (state.vqListenOnly) {
+        p.innerHTML = '🎧';
+        h.textContent = 'تحدي الاستماع: اضغط زر الصوت لتمييز الحركة أو المد أو السكون';
+      } else {
+        p.innerHTML = renderColoredWord(q.syl, q.match);
+        h.textContent = 'اضغط للاستماع ثم اختر نوع الصوت الصحيح';
+      }
+      document.getElementById('vqFeedbackBox').classList.add('hidden');
+      document.querySelectorAll('.vq-choice').forEach((b) => {
+        b.disabled = false;
+        b.classList.remove('soft-success', 'soft-error', 'opacity-50');
+      });
+    }
+
+    document.querySelectorAll('.vq-choice').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.vqAnswered) return;
+        state.vqAnswered = true;
+        state.vqAttempts += 1;
+        const choice = btn.dataset.vqChoice;
+        const q = state.vqPool[state.vqIdx];
+        const ok = choice === q.type;
+        document.getElementById('vqPrompt').innerHTML = renderColoredWord(q.syl, q.match);
+        document.querySelectorAll('.vq-choice').forEach((b) => {
+          b.disabled = true;
+          if (b !== btn) b.classList.add('opacity-50');
+        });
+        const title = document.getElementById('vqFbTitle');
+        if (ok) {
+          state.vqCorrect += 1;
+          addReward(1);
+          btn.classList.add('soft-success');
+          title.textContent = `أحسنت! (${q.label})`;
+          title.className = 'text-sm font-extrabold text-[var(--success)]';
+          playChime(true);
+        } else {
+          state.streak = 0;
+          btn.classList.add('soft-error');
+          title.textContent = `الصحيح: ${q.label}`;
+          title.className = 'text-sm font-extrabold text-[var(--error)]';
+          playChime(false);
+        }
+        document.getElementById('vqFbEmoji').textContent = q.emoji;
+        document.getElementById('vqFbWord').innerHTML = renderColoredWord(q.word, q.match);
+        document.getElementById('vqNextBtn').textContent = state.vqIdx === state.vqPool.length - 1 ? 'عرض النتيجة ←' : 'التالي ←';
+        const fb = document.getElementById('vqFeedbackBox');
+        fb.classList.remove('hidden');
+        fb.classList.add('pop-in');
+        updateStats();
+      });
+    });
+
+    document.getElementById('vqSpeakBtn').addEventListener('click', () => {
+      const q = state.vqPool[state.vqIdx];
+      speakArabic(state.vqListenOnly ? q.word : `${q.syl} ... ${q.word}`);
+    });
+    document.getElementById('vqScopeBtn').addEventListener('click', (e) => {
+      state.vqScopeCurrentOnly = !state.vqScopeCurrentOnly;
+      e.currentTarget.textContent = state.vqScopeCurrentOnly ? `🎯 حرف (${LETTERS[state.activeLetterIdx].char}) فقط` : '🌐 كل الحروف (٢٨)';
+      buildVqPool();
+    });
+    document.getElementById('vqListenBtn').addEventListener('click', (e) => {
+      state.vqListenOnly = !state.vqListenOnly;
+      e.currentTarget.textContent = state.vqListenOnly ? '🎧 استماع فقط' : '👁️ إظهار + صوت';
+      if (!state.vqAnswered) renderVqQuestion();
+    });
+    document.getElementById('vqNextBtn').addEventListener('click', () => {
+      if (state.vqIdx < state.vqPool.length - 1) {
+        state.vqIdx += 1;
+        renderVqQuestion();
+      } else {
+        document.getElementById('vqActiveView').classList.add('hidden');
+        document.getElementById('vqFinishView').classList.remove('hidden');
+        document.getElementById('vqFinalText').textContent = `أجبت ${toAr(state.vqCorrect)} إجابة صحيحة من ${toAr(state.vqAttempts)} محاولة!`;
+        playChime(true);
+      }
+    });
+    document.getElementById('vqRestartBtn').addEventListener('click', buildVqPool);
+
+    // =========================================================================
+    // TAB 3: INTERACTIVE GAMES LIBRARY (5 games + Vowel Quiz = 6 games!)
+    // =========================================================================
+    const GAME_CARD_MAP = {
+      pos: 'posGameCard',
+      hunt: 'huntGameCard',
+      memory: 'memoryGameCard',
+      pick: 'pickGameCard',
+      builder: 'builderGameCard',
+    };
+
+    const gamesSelect = document.getElementById('gamesLetterSelect');
+    LETTERS.forEach((L, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = `${L.char} — ${stripH(L.name)}`;
+      gamesSelect.appendChild(opt);
+    });
+
+    function syncActiveLetterInGames() {
+      const L = LETTERS[state.activeLetterIdx];
+      document.getElementById('gamesActiveChar').textContent = L.char;
+      document.getElementById('gamesActiveName').textContent = state.showHarakaat ? L.name : stripH(L.name);
+      gamesSelect.value = state.activeLetterIdx;
+      updateSharePreview();
+    }
+
+    function regeneratePerLetterGames() {
+      syncActiveLetterInGames();
+      if (state.vqScopeCurrentOnly) buildVqPool();
+      if (state.pqScopeCurrentOnly) buildPqPool();
+      initHunt();
+      initMemory();
+      initPick();
+    }
+
+    gamesSelect.addEventListener('change', (e) => {
+      state.activeLetterIdx = parseInt(e.target.value, 10);
+      state.exploredSet.add(state.activeLetterIdx);
+      renderExplore();
+      regeneratePerLetterGames();
+    });
+
+    document.querySelectorAll('.subgame-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.subgame;
+        document.querySelectorAll('.subgame-btn').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('tab-active', active);
+          b.classList.toggle('text-[var(--foreground)]', !active);
+        });
+        Object.entries(GAME_CARD_MAP).forEach(([k, cardId]) => {
+          document.getElementById(cardId).classList.toggle('hidden', k !== key);
+        });
+      });
+    });
+
+    // Position Quiz
+    function buildPqPool() {
+      const source = state.pqScopeCurrentOnly ? [LETTERS[state.activeLetterIdx]] : LETTERS;
+      const all = [];
+      source.forEach((L) => {
+        L.pos.forEach(([shape, word, emoji], idx) => {
+          all.push({ char:L.char, match:L.match, shape, word, emoji, posKey:POS_META[idx].key, posTitle:POS_META[idx].title });
+        });
+      });
+      state.pqPool = shuffle(all).slice(0, state.pqScopeCurrentOnly ? 4 : 10);
+      state.pqIdx = 0;
+      document.getElementById('pqActiveView').classList.remove('hidden');
+      document.getElementById('pqFinishView').classList.add('hidden');
+      renderPqQuestion();
+    }
+
+    function renderPqQuestion() {
+      const q = state.pqPool[state.pqIdx];
+      state.pqAnswered = false;
+      document.getElementById('pqProgress').textContent = `سؤال ${toAr(state.pqIdx + 1)} / ${toAr(state.pqPool.length)}`;
+      document.getElementById('pqTargetBadge').textContent = q.char;
+      document.getElementById('pqEmoji').textContent = q.emoji;
+      document.getElementById('pqWord').innerHTML = renderColoredWord(q.word, q.match);
+      document.getElementById('pqFeedbackBox').classList.add('hidden');
+      document.querySelectorAll('.pq-choice').forEach((b) => {
+        b.disabled = false;
+        b.classList.remove('soft-success', 'soft-error', 'opacity-50');
+      });
+    }
+
+    document.querySelectorAll('.pq-choice').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.pqAnswered) return;
+        state.pqAnswered = true;
+        state.pqAttempts += 1;
+        const q = state.pqPool[state.pqIdx];
+        const ok = btn.dataset.pq === q.posKey;
+        document.querySelectorAll('.pq-choice').forEach((b) => {
+          b.disabled = true;
+          if (b !== btn) b.classList.add('opacity-50');
+        });
+        const txt = document.getElementById('pqFeedbackText');
+        if (ok) {
+          state.pqCorrect += 1;
+          addReward(1);
+          btn.classList.add('soft-success');
+          txt.textContent = `ممتاز! الحرف في ${q.posTitle} (${q.shape})`;
+          txt.className = 'text-sm font-extrabold text-[var(--success)]';
+          playChime(true);
+        } else {
+          state.streak = 0;
+          btn.classList.add('soft-error');
+          txt.textContent = `الصحيح: ${q.posTitle} (${q.shape})`;
+          txt.className = 'text-sm font-extrabold text-[var(--error)]';
+          playChime(false);
+        }
+        document.getElementById('pqNextBtn').textContent = state.pqIdx === state.pqPool.length - 1 ? 'عرض النتيجة ←' : 'التالي ←';
+        document.getElementById('pqFeedbackBox').classList.remove('hidden');
+        updateStats();
+      });
+    });
+
+    document.getElementById('pqSpeakBtn').addEventListener('click', () => speakArabic(state.pqPool[state.pqIdx].word));
+    document.getElementById('pqScopeBtn').addEventListener('click', (e) => {
+      state.pqScopeCurrentOnly = !state.pqScopeCurrentOnly;
+      e.currentTarget.textContent = state.pqScopeCurrentOnly ? `🎯 حرف (${LETTERS[state.activeLetterIdx].char})` : '🌐 كل الحروف';
+      buildPqPool();
+    });
+    document.getElementById('pqNextBtn').addEventListener('click', () => {
+      if (state.pqIdx < state.pqPool.length - 1) {
+        state.pqIdx += 1;
+        renderPqQuestion();
+      } else {
+        document.getElementById('pqActiveView').classList.add('hidden');
+        document.getElementById('pqFinishView').classList.remove('hidden');
+        document.getElementById('pqFinalText').textContent = `نتيجتك: ${toAr(state.pqCorrect)} من ${toAr(state.pqAttempts)}!`;
+        playChime(true);
+      }
+    });
+    document.getElementById('pqRestartBtn').addEventListener('click', buildPqPool);
+
+    // Word Builder
+    function loadBuilder() {
+      const w = BUILDER_WORDS[state.builderIdx];
+      const tiles = state.showHarakaat ? w.tiles : w.tiles.map(stripH);
+      state.builderPlaced = new Array(tiles.length).fill(null);
+      state.builderShuffled = tiles.map((text, id) => ({ id, text, used:false }));
+      let tries = 0;
+      do {
+        state.builderShuffled = shuffle(state.builderShuffled);
+        tries++;
+      } while (tries < 6 && state.builderShuffled.map((x) => x.id).join(',') === tiles.map((_, i) => i).join(','));
+      state.builderSolved = false;
+      document.getElementById('builderProgress').textContent = `كلمة ${toAr(state.builderIdx + 1)} / ${toAr(BUILDER_WORDS.length)}`;
+      document.getElementById('builderEmoji').textContent = w.emoji;
+      document.getElementById('builderTag').textContent = w.tag;
+      document.getElementById('builderResultWord').classList.add('hidden');
+      document.getElementById('builderNextBtn').classList.add('hidden');
+      document.getElementById('builderFeedback').textContent = 'اضغط على أول حرف في الكلمة';
+      document.getElementById('builderFeedback').className = 'text-sm font-bold text-[var(--muted-foreground)]';
+      renderBuilder();
+    }
+
+    function renderBuilder() {
+      const slots = document.getElementById('builderSlots');
+      const tiles = document.getElementById('builderTiles');
+      slots.innerHTML = '';
+      tiles.innerHTML = '';
+      state.builderPlaced.forEach((entry, idx) => {
+        const s = document.createElement('button');
+        s.type = 'button';
+        if (entry) {
+          s.innerHTML = renderColoredWord(entry.text, [stripH(entry.text)]);
+          s.className = `w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 text-3xl font-extrabold flex items-center justify-center bg-[var(--background)] cursor-pointer ${
+            state.builderSolved ? 'border-[var(--success)]' : 'border-[var(--primary)]'
+          }`;
+          s.addEventListener('click', () => {
+            if (state.builderSolved) return;
+            entry.used = false;
+            state.builderPlaced[idx] = null;
+            renderBuilder();
+          });
+        } else {
+          s.textContent = '؟';
+          s.disabled = true;
+          s.className = 'w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-dashed border-[var(--card-border)] text-[var(--muted-foreground)] bg-[var(--background)] text-2xl font-bold';
+        }
+        slots.appendChild(s);
+      });
+      state.builderShuffled.forEach((tile) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.innerHTML = state.showHarakaat ? renderColoredWord(tile.text, []) : esc(tile.text);
+        b.disabled = tile.used || state.builderSolved;
+        b.className = `w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 text-3xl font-extrabold flex items-center justify-center transition ${
+          tile.used
+            ? 'border-[var(--card-border)] bg-[var(--background)] opacity-30 cursor-default'
+            : 'border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] active:scale-95 cursor-pointer'
+        }`;
+        b.addEventListener('click', () => {
+          const empty = state.builderPlaced.indexOf(null);
+          if (empty === -1) return;
+          tile.used = true;
+          state.builderPlaced[empty] = tile;
+          renderBuilder();
+          checkBuilder();
+        });
+        tiles.appendChild(b);
+      });
+    }
+
+    function checkBuilder() {
+      if (state.builderPlaced.includes(null)) return;
+      const w = BUILDER_WORDS[state.builderIdx];
+      const expected = (state.showHarakaat ? w.tiles : w.tiles.map(stripH)).join('');
+      const actual = state.builderPlaced.map((p) => p.text).join('');
+      const fb = document.getElementById('builderFeedback');
+      if (actual === expected) {
+        state.builderSolved = true;
+        state.builderSolvedSet.add(state.builderIdx);
+        addReward(2);
+        const rw = document.getElementById('builderResultWord');
+        rw.innerHTML = renderColoredWord(w.word, [stripH(w.tiles[0])]);
+        rw.classList.remove('hidden');
+        fb.textContent = `ممتاز! كوّنت كلمة ${w.word} (+٢ نجمة)`;
+        fb.className = 'text-sm font-extrabold text-[var(--success)]';
+        document.getElementById('builderNextBtn').classList.remove('hidden');
+        playChime(true);
+        speakArabic(w.word);
+        renderBuilder();
+      } else {
+        state.streak = 0;
+        fb.textContent = 'حاول ترتيباً آخر 💪';
+        fb.className = 'text-sm font-bold text-[var(--error)]';
+        const sw = document.getElementById('builderSlots');
+        sw.classList.add('shake');
+        setTimeout(() => sw.classList.remove('shake'), 320);
+        playChime(false);
+      }
+      updateStats();
+    }
+
+    document.getElementById('builderSpeakBtn').addEventListener('click', () => speakArabic(BUILDER_WORDS[state.builderIdx].word));
+    document.getElementById('builderHintBtn').addEventListener('click', () => {
+      if (state.builderSolved) return;
+      const first = BUILDER_WORDS[state.builderIdx].tiles[0];
+      document.getElementById('builderFeedback').textContent = `تلميح: تبدأ بحرف (${first})`;
+      speakArabic(first);
+    });
+    document.getElementById('builderClearBtn').addEventListener('click', () => {
+      if (state.builderSolved) return;
+      state.builderShuffled.forEach((t) => (t.used = false));
+      state.builderPlaced = state.builderPlaced.map(() => null);
+      renderBuilder();
+    });
+    document.getElementById('builderNextBtn').addEventListener('click', () => {
+      if (state.builderIdx < BUILDER_WORDS.length - 1) {
+        state.builderIdx += 1;
+        loadBuilder();
+      } else {
+        document.getElementById('builderActiveView').classList.add('hidden');
+        document.getElementById('builderFinishView').classList.remove('hidden');
+      }
+    });
+    document.getElementById('builderRestartBtn').addEventListener('click', () => {
+      state.builderIdx = 0;
+      document.getElementById('builderActiveView').classList.remove('hidden');
+      document.getElementById('builderFinishView').classList.add('hidden');
+      loadBuilder();
+    });
+
+    // =========================================================================
+    // NEW GAME 1: LETTER HUNT (صيد الحرف)
+    // Smart look-alike distractors for authentic Arabic discrimination!
+    // =========================================================================
+    const LOOK_ALIKES = {
+      'أ':['ل','ك','د'], 'ب':['ت','ث','ن','ي'], 'ت':['ب','ث','ن','ي'], 'ث':['ت','ب','ش','ن'],
+      'ج':['ح','خ','ع'], 'ح':['ج','خ','ع'], 'خ':['ج','ح','غ'], 'د':['ذ','ر','و'],
+      'ذ':['د','ز','ن'], 'ر':['ز','د','و'], 'ز':['ر','ذ','ن'], 'س':['ش','ص','ث'],
+      'ش':['س','ض','ث'], 'ص':['ض','س','ط'], 'ض':['ص','ش','ظ'], 'ط':['ظ','ص','د'],
+      'ظ':['ط','ض','ذ'], 'ع':['غ','ح','ج'], 'غ':['ع','خ','ف'], 'ف':['ق','غ','ن'],
+      'ق':['ف','ن','ك'], 'ك':['ل','أ','ق'], 'ل':['أ','ك','ر'], 'م':['ه','و','ن'],
+      'ن':['ب','ت','ث','ي'], 'ه':['م','و','ع'], 'و':['ر','د','ز'], 'ي':['ب','ت','ن'],
+    };
+    let huntRemainingCount = 0;
+
+    function initHunt() {
+      const L = LETTERS[state.activeLetterIdx];
+      const grid = document.getElementById('huntGrid');
+      const banner = document.getElementById('huntTargetBanner');
+      const fb = document.getElementById('huntFeedback');
+      const remEl = document.getElementById('huntRemaining');
+      grid.innerHTML = '';
+      fb.textContent = 'اضغط على جميع بطاقات الحرف الصحيح!';
+      fb.className = 'text-center text-sm font-extrabold text-[var(--muted-foreground)] min-h-[1.5rem]';
+      banner.innerHTML = `ابحث عن حرف <span class="text-2xl hl-t px-1">${L.char}</span> (${stripH(L.name)}) بين الحروف المتشابهة`;
+
+      const distractPool = LOOK_ALIKES[L.char] || LETTERS.map((x) => x.char).filter((c) => c !== L.char);
+      const targetForms = [L.char, ...L.short.map((s) => s[0]), L.sukun[0]];
+      const items = [];
+      for (let i = 0; i < 6; i++) {
+        items.push({ text: state.showHarakaat ? targetForms[i % targetForms.length] : L.char, isTarget: true });
+      }
+      for (let i = 0; i < 6; i++) {
+        const d = distractPool[i % distractPool.length];
+        items.push({ text: d, isTarget: false });
+      }
+      const deck = shuffle(items);
+      huntRemainingCount = 6;
+      remEl.textContent = `المتبقي: ${toAr(huntRemainingCount)}`;
+
+      deck.forEach((entry) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.innerHTML = entry.isTarget && state.showHarakaat
+          ? renderColoredWord(entry.text, L.match)
+          : esc(entry.text);
+        btn.className = 'h-16 sm:h-20 rounded-2xl border-2 border-[var(--card-border)] bg-[var(--background)] text-3xl sm:text-4xl font-extrabold flex items-center justify-center hover:border-[var(--primary)] active:scale-95 transition cursor-pointer';
+        btn.addEventListener('click', () => {
+          if (btn.disabled) return;
+          if (entry.isTarget) {
+            btn.disabled = true;
+            btn.className = 'h-16 sm:h-20 rounded-2xl border-2 border-[var(--success)] bg-[var(--background)] text-2xl font-extrabold flex items-center justify-center opacity-75';
+            btn.innerHTML = '⭐';
+            huntRemainingCount -= 1;
+            remEl.textContent = `المتبقي: ${toAr(huntRemainingCount)}`;
+            addReward(1);
+            playChime(true);
+            if (huntRemainingCount === 0) {
+              fb.textContent = `أحسنت! اصطدت كل بطاقات حرف (${L.char})! 🎉`;
+              fb.className = 'text-center text-sm font-extrabold text-[var(--success)] min-h-[1.5rem]';
+              speakArabic(`أحسنت! ${stripH(L.name)}`);
+            } else {
+              fb.textContent = `ممتاز! بقي ${toAr(huntRemainingCount)}`;
+              fb.className = 'text-center text-sm font-extrabold text-[var(--success)] min-h-[1.5rem]';
+            }
+          } else {
+            state.streak = 0;
+            btn.classList.add('soft-error', 'shake');
+            setTimeout(() => btn.classList.remove('soft-error', 'shake'), 350);
+            fb.textContent = `هذا ليس حرف (${L.char})، حاول مجدداً!`;
+            fb.className = 'text-center text-sm font-extrabold text-[var(--error)] min-h-[1.5rem]';
+            playChime(false);
+            updateStats();
+          }
+        });
+        grid.appendChild(btn);
+      });
+    }
+    document.getElementById('huntRestartBtn').addEventListener('click', initHunt);
+
+    // =========================================================================
+    // NEW GAME 2: MEMORY MATCH (ذاكرة الحرف)
+    // Match each of the letter's 6 short+long syllables with its word + emoji!
+    // =========================================================================
+    let memFlipped = [];
+    let memMatched = 0;
+    let memLocked = false;
+
+    function initMemory() {
+      const L = LETTERS[state.activeLetterIdx];
+      const grid = document.getElementById('memGrid');
+      const pairsEl = document.getElementById('memPairs');
+      const fb = document.getElementById('memFeedback');
+      grid.innerHTML = '';
+      memFlipped = [];
+      memMatched = 0;
+      memLocked = false;
+      pairsEl.textContent = 'الأزواج: ٠ / ٦';
+      fb.textContent = 'اقلب بطاقتين لتجد الصوت والكلمة المطابقة له!';
+      fb.className = 'text-center text-sm font-extrabold text-[var(--muted-foreground)] min-h-[1.5rem]';
+
+      const source = [...L.short, ...L.long]; // 6 pairs
+      const cards = [];
+      source.forEach(([syl, label, word, emoji], pairId) => {
+        cards.push({ pairId, kind:'syl', display:syl, speak:syl, match:L.match });
+        cards.push({ pairId, kind:'word', display:word, emoji, speak:word, match:L.match });
+      });
+
+      shuffle(cards).forEach((card) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.matched = '0';
+        btn.className = 'h-24 sm:h-28 rounded-2xl border-2 border-[var(--card-border)] bg-[var(--background)] flex flex-col items-center justify-center p-2 transition cursor-pointer hover:border-[var(--primary)]';
+        btn.innerHTML = '<span class="text-2xl text-[var(--muted-foreground)] font-extrabold">؟</span>';
+        btn.addEventListener('click', () => {
+          if (memLocked || btn.dataset.matched === '1' || memFlipped.some((x) => x.btn === btn)) return;
+          btn.classList.add('border-[var(--primary)]', 'bg-[var(--card)]');
+          if (card.kind === 'syl') {
+            btn.innerHTML = `<span class="text-3xl font-extrabold">${renderColoredWord(card.display, card.match)}</span>`;
+          } else {
+            btn.innerHTML = `<span class="text-3xl select-none">${card.emoji}</span><span class="text-sm font-extrabold">${renderColoredWord(card.display, card.match)}</span>`;
+          }
+          speakArabic(card.speak);
+          memFlipped.push({ btn, card });
+
+          if (memFlipped.length === 2) {
+            const [a, b] = memFlipped;
+            if (a.card.pairId === b.card.pairId) {
+              a.btn.dataset.matched = '1';
+              b.btn.dataset.matched = '1';
+              a.btn.classList.remove('border-[var(--primary)]');
+              b.btn.classList.remove('border-[var(--primary)]');
+              a.btn.classList.add('border-[var(--success)]', 'opacity-85');
+              b.btn.classList.add('border-[var(--success)]', 'opacity-85');
+              memMatched += 1;
+              memFlipped = [];
+              addReward(2);
+              playChime(true);
+              pairsEl.textContent = `الأزواج: ${toAr(memMatched)} / ٦`;
+              if (memMatched === 6) {
+                fb.textContent = 'رائع! وجدت جميع الأزواج بنجاح! 🏆';
+                fb.className = 'text-center text-sm font-extrabold text-[var(--success)] min-h-[1.5rem]';
+              } else {
+                fb.textContent = 'مطابقة صحيحة! +٢ نجمة ⭐';
+                fb.className = 'text-center text-sm font-extrabold text-[var(--success)] min-h-[1.5rem]';
+              }
+            } else {
+              memLocked = true;
+              state.streak = 0;
+              updateStats();
+              playChime(false);
+              fb.textContent = 'ليستا متطابقتين، تذكّر مكانهما!';
+              fb.className = 'text-center text-sm font-extrabold text-[var(--error)] min-h-[1.5rem]';
+              setTimeout(() => {
+                [a.btn, b.btn].forEach((el) => {
+                  el.classList.remove('border-[var(--primary)]', 'bg-[var(--card)]');
+                  el.innerHTML = '<span class="text-2xl text-[var(--muted-foreground)] font-extrabold">؟</span>';
+                });
+                memFlipped = [];
+                memLocked = false;
+              }, 850);
+            }
+          }
+        });
+        grid.appendChild(btn);
+      });
+    }
+    document.getElementById('memRestartBtn').addEventListener('click', initMemory);
+
+    // =========================================================================
+    // NEW GAME 3: PICTURE-WORD PICK (اختر الكلمة الصحيحة)
+    // Uses all 7 sound words of the active letter!
+    // =========================================================================
+    let pickPool = [];
+    let pickIdx = 0;
+    let pickScore = 0;
+    let pickAnswered = false;
+
+    function initPick() {
+      const L = LETTERS[state.activeLetterIdx];
+      const all = [...L.short, ...L.long, L.sukun].map(([syl, label, word, emoji]) => ({ syl, label, word, emoji, match:L.match }));
+      pickPool = shuffle(all);
+      pickIdx = 0;
+      pickScore = 0;
+      document.getElementById('pickActiveView').classList.remove('hidden');
+      document.getElementById('pickFinishView').classList.add('hidden');
+      renderPickQuestion();
+    }
+
+    function renderPickQuestion() {
+      const q = pickPool[pickIdx];
+      pickAnswered = false;
+      document.getElementById('pickProgress').textContent = `سؤال ${toAr(pickIdx + 1)} / ${toAr(pickPool.length)}`;
+      document.getElementById('pickEmoji').textContent = q.emoji;
+      document.getElementById('pickFeedbackBox').classList.add('hidden');
+
+      const distractors = shuffle(pickPool.filter((x) => x.word !== q.word)).slice(0, 2);
+      const opts = shuffle([q, ...distractors]);
+      const wrap = document.getElementById('pickOptions');
+      wrap.innerHTML = '';
+
+      opts.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.innerHTML = renderColoredWord(opt.word, opt.match);
+        btn.className = 'p-4 rounded-2xl border-2 border-[var(--card-border)] bg-[var(--background)] text-2xl sm:text-3xl font-extrabold hover:border-[var(--primary)] active:scale-[0.98] transition cursor-pointer';
+        btn.addEventListener('click', () => {
+          if (pickAnswered) return;
+          pickAnswered = true;
+          Array.from(wrap.children).forEach((b) => { b.disabled = true; if (b !== btn) b.classList.add('opacity-50'); });
+          const ok = opt.word === q.word;
+          const fbTxt = document.getElementById('pickFeedbackText');
+          if (ok) {
+            pickScore += 1;
+            addReward(1);
+            btn.classList.add('soft-success');
+            fbTxt.textContent = `ممتاز! (${q.label})`;
+            fbTxt.className = 'text-sm font-extrabold text-[var(--success)]';
+            playChime(true);
+            speakArabic(q.word);
+          } else {
+            state.streak = 0;
+            btn.classList.add('soft-error');
+            fbTxt.textContent = `الصحيح هو: ${q.word}`;
+            fbTxt.className = 'text-sm font-extrabold text-[var(--error)]';
+            playChime(false);
+            updateStats();
+          }
+          document.getElementById('pickNextBtn').textContent = pickIdx === pickPool.length - 1 ? 'عرض النتيجة ←' : 'التالي ←';
+          document.getElementById('pickFeedbackBox').classList.remove('hidden');
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    document.getElementById('pickSpeakBtn').addEventListener('click', () => speakArabic(pickPool[pickIdx].word));
+    document.getElementById('pickNextBtn').addEventListener('click', () => {
+      if (pickIdx < pickPool.length - 1) {
+        pickIdx += 1;
+        renderPickQuestion();
+      } else {
+        document.getElementById('pickActiveView').classList.add('hidden');
+        document.getElementById('pickFinishView').classList.remove('hidden');
+        document.getElementById('pickFinalText').textContent = `نتيجتك: ${toAr(pickScore)} من ${toAr(pickPool.length)}!`;
+        playChime(true);
+      }
+    });
+    document.getElementById('pickRestartBtn').addEventListener('click', initPick);
+
+    // =========================================================================
+    // SHARE LESSON URL SUPPORT (?letter=ب&tab=games)
+    // =========================================================================
+    function buildLessonUrl() {
+      const L = LETTERS[state.activeLetterIdx];
+      const base = (window.location.href || '').split('?')[0];
+      return `${base}?letter=${encodeURIComponent(L.char)}&tab=games`;
+    }
+
+    function updateSharePreview() {
+      const el = document.getElementById('sharePreview');
+      if (!el) return;
+      const L = LETTERS[state.activeLetterIdx];
+      const url = window.location.protocol.startsWith('http')
+        ? buildLessonUrl()
+        : `https://your-site.example/?letter=${encodeURIComponent(L.char)}&tab=games`;
+      el.textContent = url;
+    }
+
+    document.getElementById('copyLessonLinkBtn').addEventListener('click', async (e) => {
+      const txt = document.getElementById('sharePreview').textContent;
+      try {
+        await navigator.clipboard.writeText(txt);
+        e.currentTarget.textContent = '✅ تم النسخ!';
+      } catch (_) {
+        e.currentTarget.textContent = '✅ الرابط جاهز بالأعلى';
+      }
+      setTimeout(() => { e.currentTarget.textContent = '📋 نسخ رابط الدرس'; }, 1800);
+    });
+
+    // =========================================================================
+    // TAB 4: TEACHER SETTINGS & LIVE COLOR CONTROLS
+    // =========================================================================
+    function refreshAllViews() {
+      renderExplore();
+      syncActiveLetterInGames();
+      if (!state.vqAnswered && state.vqPool.length) renderVqQuestion();
+      if (!state.pqAnswered && state.pqPool.length) renderPqQuestion();
+      if (!state.builderSolved) loadBuilder();
+      if (pickPool.length && !pickAnswered) renderPickQuestion();
+      initHunt();
+      initMemory();
+    }
+
+    document.getElementById('toggleColorTarget').addEventListener('change', (e) => {
+      state.colorTarget = e.target.checked;
+      refreshAllViews();
+    });
+    document.getElementById('toggleColorHarakaat').addEventListener('change', (e) => {
+      state.colorHarakaat = e.target.checked;
+      refreshAllViews();
+    });
+    document.getElementById('toggleHarakaat').addEventListener('change', (e) => {
+      state.showHarakaat = e.target.checked;
+      refreshAllViews();
+    });
+    document.getElementById('speechRate').addEventListener('change', (e) => {
+      state.speechRate = parseFloat(e.target.value);
+    });
+    document.querySelectorAll('.pal-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.palette = btn.dataset.paletteBtn;
+        document.getElementById('app').setAttribute('data-palette', state.palette);
+        document.querySelectorAll('.pal-btn').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('tab-active', active);
+          b.classList.toggle('text-[var(--foreground)]', !active);
+        });
+        refreshAllViews();
+      });
+    });
+
+    // --- Hook URL query params on boot ---
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qLetter = params.get('letter');
+      if (qLetter) {
+        const found = LETTERS.findIndex((l) => l.char === qLetter);
+        if (found >= 0) {
+          state.activeLetterIdx = found;
+          state.exploredSet.add(found);
+        }
+      }
+      const qTab = params.get('tab');
+      if (qTab && ['explore', 'vowelQuiz', 'games', 'teacher'].includes(qTab)) {
+        const targetBtn = document.querySelector(`.tab-btn[data-tab="${qTab}"]`);
+        if (targetBtn) targetBtn.click();
+      }
+    } catch (_) {}
+
+    // --- Boot ---
+    renderExplore();
+    syncActiveLetterInGames();
+    buildVqPool();
+    buildPqPool();
+    loadBuilder();
+    initHunt();
+    initMemory();
+    initPick();
+    updateStats();
+  </script>
+</body>
+</html>
